@@ -30,6 +30,8 @@
 
   /* La page tient dans une colonne centrée : sur un grand écran, ce sont ses bords qui s'élargissent. */
   --column: 90rem;
+  /* Le grossissement du texte par l'appareil, que TextScale.astro mesure. */
+  --text-scale: 1;
   --margin: clamp(1.25rem, 3vw, 3rem);
   --edge: max(var(--margin), (100vw - var(--column)) / 2);
   --gutter: clamp(2rem, 9vw, 9rem);

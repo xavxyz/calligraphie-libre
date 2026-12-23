@@ -201,7 +201,7 @@ const count = ({ occurrences, paragraphs }: IndexedCharacter) =>
       padding-block: 2rem 0;
     }
     .specimen {
-      font-size: min((100cqi - var(--gutter)) / 2, 80svh);
+      font-size: calc(min((100cqi - var(--gutter)) / 2, 80svh) / var(--text-scale));
     }
     .table {
       grid-template: repeat(var(--rows-8), auto) / repeat(8, 1fr);

@@ -1,0 +1,41 @@
+---
+/**
+ * Un téléphone peut grossir tous les textes. Ceux qui sont calés sur une largeur sortiraient de
+ * l'écran : ils divisent leur corps par --text-scale. Le texte de lecture, lui, reste grossi.
+ */
+---
+
+<span class="probe" aria-hidden="true"></span>
+<script is:inline>
+  {
+    const probe = document.querySelector(".probe");
+    /* Dix signes de 0,6 em, la chasse de Geist Mono, à 100 px : 600 px sans grossissement. */
+    const measure = () => {
+      const scale = probe.getBoundingClientRect().width / 600;
+      document.documentElement.style.setProperty("--text-scale", scale.toFixed(3));
+    };
+    measure();
+    document.fonts.ready.then(measure);
+    /* Le réglage peut changer pendant la visite. */
+    new ResizeObserver(measure).observe(probe);
+  }
+</script>
+
+<style>
+  .probe {
+    position: fixed;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    contain: layout;
+    font-family: "Geist Mono", monospace;
+    font-size: 100px;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  /* En CSS, pour que ces signes ne soient pas dans le texte de la page. */
+  .probe::before {
+    content: "0000000000";
+  }
+</style>

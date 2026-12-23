@@ -8,6 +8,7 @@ import Manifesto from "../components/Manifesto.astro";
 import Opening from "../components/Opening.astro";
 import OpeningScroll from "../components/OpeningScroll.astro";
 import Styles from "../components/Styles.astro";
+import TextScale from "../components/TextScale.astro";
 import geistMono from "../fonts/geist-mono.woff2?url";
 import twKai from "../fonts/tw-kai.woff2?url";
 import { manifesto } from "../manifesto.ts";
@@ -36,6 +37,7 @@ const description = `${manifesto.title}. ${manifesto.frenchTitle}`;
     <Opening />
   </head>
   <body>
+    <TextScale />
     {/* La pastille suit la lecture et s'arrête avec elle, au colophon. */}
     <div class="reading">
       <LanguageSwitch />

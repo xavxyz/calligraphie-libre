@@ -52,7 +52,7 @@ const styles = FIVE_STYLES.map((style, index) => ({ ...style, Written: WRITTEN[i
     border: dashed var(--rule);
     border-width: 1px 1px 1px 0;
     /* « sigillaire » tient dans sa case, même sur un téléphone. */
-    font-size: min(var(--size-label), 3.1cqw);
+    font-size: min(var(--size-label), 3.1cqw / var(--text-scale));
     letter-spacing: -0.04em;
   }
   li:first-child {
@@ -75,7 +75,7 @@ const styles = FIVE_STYLES.map((style, index) => ({ ...style, Written: WRITTEN[i
     position: absolute;
     top: calc(-0.16 * var(--sixth));
     left: calc(-0.27 * var(--sixth));
-    font-size: var(--sixth);
+    font-size: calc(var(--sixth) / var(--text-scale));
     line-height: 1;
     letter-spacing: -0.09em;
     white-space: nowrap;
