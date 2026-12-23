@@ -21,7 +21,7 @@ La traduction montrée est celle de 山山, revue par 戈泽宇. Ce que la relec
 
 山山 signe avec le second 山 retourné : tout 山山 affiché passe par `src/components/Shanshan.astro`.
 
-Les mots que la page reprend du manifeste (noms des styles, mots appuyés, épigraphe) sont dans `src/passages.ts`. Le build échoue si l'un d'eux ne se lit pas dans le paragraphe cité.
+Les mots que la page reprend du manifeste (noms des styles, mots appuyés, planches) sont dans `src/passages.ts`. Le build échoue si l'un d'eux ne se lit pas dans le paragraphe cité.
 
 ## Les polices
 
@@ -45,6 +45,8 @@ Dans `src/assets/styles`, chaque style écrit son propre nom. Les tracés vienne
 
 Dans la courante, 行 est vectorisé d'après l'estampage (想行識) ; 書 est redessiné trait par trait sur celui de 中書侍郎. Seule la cursive est en simplifié (草书).
 
-## 又 et 手
+## Les mots appuyés et les planches
 
-`src/assets/you-shou.svg`, au-dessus de l'aiguille, réunit 又 et 手 en un seul caractère. Les tracés viennent de TW-Kai (OFL 1.1), là où chacun est déjà un composant : 又 en haut de 圣, 手 en bas de 擊. La pointe du crochet de 手 est au milieu de l'image, dans l'axe de l'aiguille.
+Les mots appuyés sont déclarés par paires, chinois et français, dans `STRESSES` (`src/passages.ts`). Le chinois s'appuie par des points sous les caractères (着重号), car TW-Kai n'a qu'une graisse ; le français par la demi-grasse.
+
+Le paragraphe 9 se lit en quatre planches sur un même axe (`src/components/Plates.astro`), un effet par planche. L'eau s'ouvre sur le colophon ; l'index des caractères et les licences ferment la page.

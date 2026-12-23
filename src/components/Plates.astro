@@ -1,0 +1,236 @@
+---
+import { PLATES } from "../passages.ts";
+import Emphasis from "./Emphasis.astro";
+
+/**
+ * Le dernier paragraphe, en quatre planches sur un même axe. Chacune n'a qu'un effet :
+ * l'appui, l'équilibre, la répétition, la surface.
+ */
+const { thesis, needle, well, water } = PLATES;
+
+/** Chaque tour du puits est le précédent, réduit autour du centre : il n'a pas de dernier tour. */
+const RATIO = 0.72;
+const turns = Array.from({ length: 16 }, (_, turn) => RATIO ** turn);
+/** En défilant, on descend de quatre tours : la figure retombe sur elle-même. */
+const fall = RATIO ** -4;
+---
+
+<div class="plates">
+  <div class="thesis" data-appear>
+    <p lang="zh-Hans" data-text="zh">
+      <Emphasis text={thesis.zh} paragraph={9} language="zh" />
+    </p>
+    <p lang="fr" data-text="fr">
+      <Emphasis text={thesis.fr} paragraph={9} language="fr" />
+    </p>
+  </div>
+
+  <div class="needle" data-appear>
+    <p lang="zh-Hans" data-text="zh">
+      {needle.zh}
+    </p>
+    <p lang="fr" data-text="fr">
+      {needle.fr}
+    </p>
+  </div>
+
+  <div class="well">
+    <svg viewBox="0 0 100 100" style={`--fall: ${fall}`}>
+      <g class="fall">
+        {turns.map((scale, turn) => (
+          <g
+            transform={`translate(50 50) scale(${scale}) translate(-50 -50)`}
+            aria-hidden={turn > 0 ? "true" : undefined}
+          >
+            <path d="M0 0H100V100H0V14H14" />
+            <text x="17" y="11.2" lang="zh-Hans" data-text="zh">
+              {[...well.zh].map((character) => (
+                <tspan>{character}</tspan>
+              ))}
+            </text>
+            <text x="17" y="94.8" lang="fr" data-text="fr">
+              {well.fr}
+            </text>
+          </g>
+        ))}
+      </g>
+    </svg>
+  </div>
+
+  <div class="water">
+    <svg viewBox="0 0 600 220" lang="zh-Hans" data-text="zh">
+      <path class="sea" d="M0 100C200 140 400 140 600 100V221H0Z"></path>
+      <path id="trough" fill="none" d="M0 100C200 140 400 140 600 100"></path>
+      <text dy="-9">
+        <textPath href="#trough" startOffset="50%">
+          {[...water.zh].map((character) => (
+            <tspan>{character}</tspan>
+          ))}
+        </textPath>
+      </text>
+    </svg>
+    <svg viewBox="0 0 600 220" lang="fr" data-text="fr">
+      <path class="sea" d="M0 100C200 60 400 60 600 100V221H0Z"></path>
+      <path id="crest" fill="none" d="M0 100C200 60 400 60 600 100"></path>
+      <text dy="-2">
+        <textPath href="#crest" startOffset="50%">
+          {water.fr}
+        </textPath>
+      </text>
+    </svg>
+  </div>
+</div>
+
+<style>
+  .plates {
+    display: grid;
+    /* L'eau déborde des marges sans élargir la colonne : l'axe reste au centre de la page. */
+    grid-template-columns: 100%;
+    justify-items: center;
+    text-align: center;
+  }
+  svg {
+    display: block;
+    width: 100%;
+  }
+  svg:lang(zh),
+  svg :lang(zh) {
+    font-family: "TW-Kai", serif;
+  }
+
+  .thesis p:lang(zh) {
+    font-size: clamp(1.75rem, 100cqi / 18, 5rem);
+    line-height: 1.6;
+  }
+  .thesis p:lang(fr) {
+    margin-top: 1.5rem;
+    font-size: clamp(1.25rem, 100cqi / 36, 2.5rem);
+    line-height: 1.3;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  /* 直 : le texte tient sur la pointe, et l'aiguille se dresse au bord du puits. */
+  .needle {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: clamp(8rem, 14vw, 13rem);
+  }
+  .needle::before {
+    content: "";
+    width: 4px;
+    height: 45svh;
+    margin-top: -1rem;
+    background: var(--ink);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  .needle p:lang(zh) {
+    /* La virgule verticale laisse un blanc sous elle : la pointe y monte. */
+    margin-bottom: -1.25rem;
+    font-size: 2.75rem;
+    line-height: 1;
+    writing-mode: vertical-rl;
+  }
+  .needle p:lang(fr) {
+    width: 14ch;
+  }
+
+  /* 曲 : une seule ligne pliée. */
+  .well {
+    width: min(100%, 44rem);
+    aspect-ratio: 1;
+    overflow: clip;
+    background: var(--ink);
+  }
+  .well path {
+    fill: none;
+    stroke: var(--paper);
+    stroke-width: 0.35;
+  }
+  .well text {
+    fill: var(--paper);
+  }
+  .well text:lang(zh) {
+    font-size: 10px;
+  }
+  .well text:lang(fr) {
+    font-size: 5.5px;
+  }
+  .fall {
+    transform-origin: 50px 50px;
+  }
+
+  /* 弯 : l'eau, d'un bord à l'autre. Seul « y » passe sous la surface. Le colophon en est le fond. */
+  .water {
+    display: flex;
+    isolation: isolate;
+    justify-self: stretch;
+    margin-inline: calc(-1 * var(--edge));
+    margin-top: clamp(6rem, 12vw, 11rem);
+    background: var(--paper);
+  }
+  .water svg {
+    flex: 1;
+    min-width: 0;
+  }
+  .sea {
+    fill: var(--ink);
+  }
+  .water text {
+    fill: var(--ink);
+    text-anchor: middle;
+  }
+  .water :lang(zh) text {
+    font-size: 50px;
+  }
+  .water :lang(fr) text {
+    fill: #fff;
+    font-size: 25px;
+    mix-blend-mode: difference;
+  }
+
+  /* Le caractère choisi dans l'index : ::highlight ne colore pas le texte d'un SVG. */
+  .well .found,
+  .water .found {
+    fill: var(--vermilion);
+  }
+
+  /* L'une sous l'autre, les deux vagues ne font qu'une mer : la première n'est qu'une ligne. */
+  @media (max-width: 47.99rem) {
+    .water {
+      flex-direction: column;
+    }
+    .water svg {
+      flex: none;
+    }
+    :root:has(#language-both:checked) .water svg:lang(zh) {
+      .sea {
+        fill: none;
+      }
+      #trough {
+        stroke: var(--ink);
+        stroke-width: 1.5;
+      }
+    }
+  }
+
+  /* On descend dans le puits en défilant : rien ne bouge seul. */
+  @media (prefers-reduced-motion: no-preference) {
+    /* En propriétés longues : la minification fondrait la ligne de temps dans `animation`, invalide. */
+    @supports (animation-timeline: view()) {
+      .fall {
+        animation-name: fall;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+      }
+    }
+  }
+  @keyframes fall {
+    to {
+      transform: scale(var(--fall));
+    }
+  }
+</style>

@@ -77,9 +77,12 @@ const count = ({ occurrences, paragraphs }: IndexedCharacter) =>
 
   /** Rougit le caractère partout où le manifeste l'écrit. */
   function markInText(character: string) {
+    for (const drawn of document.querySelectorAll("#manifeste tspan")) {
+      drawn.classList.toggle("found", drawn.textContent === character);
+    }
     if (!("highlights" in CSS)) return;
     const found = new Highlight();
-    const texts = document.querySelectorAll('#manifeste p[lang="zh-Hans"]');
+    const texts = document.querySelectorAll('#manifeste p[data-text="zh"]');
     for (const text of texts) {
       const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {

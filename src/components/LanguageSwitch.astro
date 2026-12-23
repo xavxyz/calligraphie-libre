@@ -31,7 +31,9 @@ import { LANGUAGE_MODES } from "../site.ts";
 
 <script>
   const languageSwitch = document.querySelector("#language-switch")!;
-  const landmarks = [...document.querySelectorAll("main > header, main > section, #manifeste li")];
+  const landmarks = [
+    ...document.querySelectorAll("main > header, main > section, #manifeste li, .plates > *"),
+  ];
   const texts = document.querySelectorAll<HTMLElement>("main [data-text], #manifeste .number");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   let previous: HTMLInputElement | null = null;

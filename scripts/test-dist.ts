@@ -8,12 +8,23 @@ const PAGE = "dist/index.html";
 const page = load(readFileSync(PAGE, "utf8"));
 const problems: string[] = [];
 
+/** Le texte d'un paragraphe, planches réunies, sans les tours du puits que l'on n'entend pas. */
+function shownText(item: ReturnType<typeof page>, language: "zh" | "fr"): string {
+  return item
+    .find(`[data-text="${language}"]`)
+    .toArray()
+    .filter((element) => page(element).closest('[aria-hidden="true"]').length === 0)
+    .map((element) => page(element).text().trim())
+    .join(language === "zh" ? "" : " ");
+}
+
+const items = page("#manifeste > li").toArray();
 const shown = {
-  zh: page('#manifeste p[lang="zh-Hans"]').toArray(),
-  fr: page('#manifeste p[lang="fr"]').toArray(),
+  zh: items.map((item) => shownText(page(item), "zh")),
+  fr: items.map((item) => shownText(page(item), "fr")),
 };
 for (const language of ["zh", "fr"] as const) {
-  const texts = shown[language].map((element) => page(element).text());
+  const texts = shown[language];
   if (texts.length !== manifesto.paragraphs.length) {
     problems.push(`${language} : ${texts.length} paragraphes au lieu de 9.`);
   }
