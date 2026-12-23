@@ -5,6 +5,8 @@ import Footer from "../components/Footer.astro";
 import Hero from "../components/Hero.astro";
 import LanguageSwitch from "../components/LanguageSwitch.astro";
 import Manifesto from "../components/Manifesto.astro";
+import Opening from "../components/Opening.astro";
+import OpeningScroll from "../components/OpeningScroll.astro";
 import Styles from "../components/Styles.astro";
 import geistMono from "../fonts/geist-mono.woff2?url";
 import twKai from "../fonts/tw-kai.woff2?url";
@@ -31,10 +33,11 @@ const description = `${manifesto.title}. ${manifesto.frenchTitle}`;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={twKai} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={geistMono} as="font" type="font/woff2" crossorigin />
+    <Opening />
   </head>
   <body>
     {/* La pastille suit la lecture et s'arrête avec elle, au colophon. */}
-    <div>
+    <div class="reading">
       <LanguageSwitch />
       <main>
         <Hero />
@@ -42,6 +45,7 @@ const description = `${manifesto.title}. ${manifesto.frenchTitle}`;
         <Manifesto />
         <Colophon />
       </main>
+      <OpeningScroll />
     </div>
     <Footer />
     <script>
@@ -57,7 +61,11 @@ const description = `${manifesto.title}. ${manifesto.frenchTitle}`;
         { rootMargin: "0px 0px -10% 0px" },
       );
       for (const element of document.querySelectorAll("[data-appear]")) {
-        if (element.getBoundingClientRect().top < innerHeight) continue;
+        /* L'ouverture montre tout jusqu'à la thèse du dernier paragraphe, et cache la suite. */
+        const shown = document.documentElement.hasAttribute("data-travelling")
+          ? !element.matches(".thesis ~ *")
+          : element.getBoundingClientRect().top < innerHeight;
+        if (shown) continue;
         element.classList.add("waiting");
         observer.observe(element);
       }

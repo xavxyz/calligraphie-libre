@@ -1,6 +1,7 @@
 ---
 import { FONT_FILES, openFont } from "../fonts.ts";
 import { manifesto } from "../manifesto.ts";
+import { GAP } from "../opening.ts";
 import { SITE_NAME } from "../site.ts";
 import Pairs from "./Pairs.astro";
 
@@ -12,8 +13,6 @@ import Pairs from "./Pairs.astro";
 const twKai = openFont(FONT_FILES.twKai);
 const geistMono = openFont(FONT_FILES.geistMono);
 
-/** L'écart d'encre entre deux caractères, en em. */
-const GAP = 0.23;
 const TRACKING = -0.05;
 
 const em = (font: typeof twKai, value: number) => value / font.unitsPerEm;

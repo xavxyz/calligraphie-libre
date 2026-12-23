@@ -1,0 +1,122 @@
+---
+import { openingKeyframes, rowWidth } from "../opening.ts";
+---
+
+{/* Dans <head> : la page connaît sa mise en page avant son premier affichage. */}
+<script is:inline>
+  /* Une ancre ou un rechargement plus bas : la page est déjà à 100 % quand on la rejoint. */
+  {
+    const root = document.documentElement;
+    let resumed = false;
+    try {
+      resumed =
+        performance.getEntriesByType("navigation")[0]?.type !== "navigate" &&
+        sessionStorage.getItem("reading-position") !== null;
+    } catch {
+      // Stockage refusé : la page s'ouvre par son ouverture.
+    }
+    if (location.hash.length > 1 || resumed) {
+      root.dataset.arrived = "";
+      root.style.scrollBehavior = "auto";
+    } else if (
+      CSS.supports("animation-timeline: scroll()") &&
+      matchMedia("(prefers-reduced-motion: no-preference)").matches
+    ) {
+      root.dataset.travelling = "";
+    }
+  }
+</script>
+<style is:global set:html={`:root{--row:${rowWidth}}${openingKeyframes}`}></style>
+
+<style is:global>
+  @property --travel-length {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  /*
+   * L'ouverture : la page entière, vue de loin, est épinglée pendant --travel, et le défilement la
+   * fait grandir. Sans JavaScript, sans prise en charge ou sans mouvement, elle s'ouvre à 100 %.
+   */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    @supports (animation-timeline: scroll()) {
+      :root {
+        /* Au pixel entier : une fraction décalerait tout le texte à l'arrivée. */
+        --travel: round(up, 125svh, 1px);
+        --em: calc((100vw - 2 * var(--edge)) / var(--row));
+        /* L'échelle de départ, que OpeningScroll.astro ajuste à la fenêtre. */
+        --start: 0.135;
+      }
+      .reading {
+        --travel-length: var(--travel);
+      }
+      /* Un bloc, et non un padding : l'épinglage s'arrête au contenu de son conteneur. */
+      .reading::after {
+        content: "";
+        display: block;
+        height: var(--travel);
+      }
+      main {
+        position: sticky;
+        /* La hauteur de la pastille et de sa marge : là où la page commence. */
+        top: calc(4rem + 2px);
+        transform-origin: 50% 0;
+      }
+      /* Vue de loin, la page finit sur la thèse : l'aiguille serait coupée par le bas de l'écran.
+         Par l'opacité : un lecteur d'écran lit la suite. */
+      :root[data-travelling] .thesis ~ * {
+        opacity: 0;
+      }
+      /* La même place, sans épinglage ni animation. */
+      :root[data-arrived] {
+        .reading::after {
+          display: none;
+        }
+        main {
+          position: static;
+          margin-top: var(--travel);
+        }
+      }
+
+      /* En propriétés longues : la minification fondrait la ligne de temps dans `animation`, invalide. */
+      :root:not([data-arrived]) {
+        main,
+        main > section {
+          animation-name: push;
+          animation-timing-function: linear;
+          animation-fill-mode: backwards;
+          animation-timeline: scroll(root);
+          animation-range: 0px var(--travel);
+        }
+        main {
+          animation-name: zoom;
+        }
+        .name--chinese > .appearing,
+        .name--french.appearing,
+        .titles.appearing {
+          animation-name: appear, push;
+          animation-duration: var(--slower), auto;
+          animation-delay: calc(var(--order, 0) * var(--immediate)), 0s;
+          animation-timing-function: var(--decelerate), linear;
+          animation-timeline: auto, scroll(root);
+          animation-range:
+            normal,
+            0px var(--travel);
+        }
+        .name--chinese > .appearing:nth-child(1) {
+          animation-name: appear, turn-0;
+        }
+        .name--chinese > .appearing:nth-child(2) {
+          animation-name: appear, turn-1;
+        }
+        .name--chinese > .appearing:nth-child(3) {
+          animation-name: appear, turn-2;
+        }
+        .name--chinese > .appearing:nth-child(4) {
+          animation-name: appear, turn-3;
+        }
+      }
+    }
+  }
+</style>
