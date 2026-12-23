@@ -1,54 +1,49 @@
 ---
 import { manifesto } from "../manifesto.ts";
-import { FRENCH_SIGNATURE, REVISER } from "../site.ts";
+import { FRENCH_SIGNATURE, TRANSLATION_CREDIT } from "../site.ts";
+import Pairs from "./Pairs.astro";
 import Phrases from "./Phrases.astro";
 import Shanshan from "./Shanshan.astro";
 
 /** Les deux paragraphes d'une phrase, montrés en grand. */
 const LARGE = [7, 9];
+
+/** La signature tient en une ligne par langue. */
+const signature = {
+  zh: [manifesto.author, manifesto.place, manifesto.date].join("，"),
+  fr: [FRENCH_SIGNATURE.author, FRENCH_SIGNATURE.place, FRENCH_SIGNATURE.date].join(", "),
+};
 ---
 
 <section class="section" aria-label="Le manifeste">
   <ol id="manifeste">
     {manifesto.paragraphs.map(({ number, zh, fr }) => (
-      <li id={`p${number}`}>
+      <li id={`p${number}`} data-appear>
         <span class="number label" aria-hidden="true">
           {number}
         </span>
         <div class:list={["facing", { large: LARGE.includes(number) }]}>
-          <p lang="fr" data-text="fr">
-            {fr}
-          </p>
           <p lang="zh-Hans" data-text="zh">
             {LARGE.includes(number) ? <Phrases text={zh} /> : zh}
+          </p>
+          <p lang="fr" data-text="fr">
+            {fr}
           </p>
         </div>
       </li>
     ))}
   </ol>
-  <div class="signature facing">
-    <p lang="fr" data-text="fr">
-      {FRENCH_SIGNATURE.author}
-      <br />
-      {FRENCH_SIGNATURE.place}
-      <br />
-      {FRENCH_SIGNATURE.date}
-    </p>
+  <div class="signature" data-appear>
+    <Pairs pairs={[signature]} />
+  </div>
+  <div class="credit label">
     <p lang="zh-Hans" data-text="zh">
-      <Shanshan text={manifesto.author} />
-      <br />
-      {manifesto.place}
-      <br />
-      {manifesto.date}
+      <Shanshan text={TRANSLATION_CREDIT.zh} />
+    </p>
+    <p lang="fr" data-text="fr">
+      {TRANSLATION_CREDIT.fr}
     </p>
   </div>
-  <p class="label">
-    Traduction de{" "}
-    <span lang="zh-Hans">
-      <Shanshan text={manifesto.translator} />
-    </span>
-    , revue par <span lang="zh-Hans">{REVISER}</span>
-  </p>
 </section>
 
 <style>
@@ -77,11 +72,11 @@ const LARGE = [7, 9];
     text-align: center;
   }
   /* Deux lignes de chinois font trois lignes de français : les deux textes avancent ensemble. */
-  p:lang(zh) {
+  :where(li) p:lang(zh) {
     font-size: var(--size-chinese);
     line-height: calc(1.5 * 1.6 * var(--size-french));
   }
-  p + p {
+  :where(li) p + p {
     margin-top: 1.5rem;
   }
   .large p {
@@ -93,11 +88,16 @@ const LARGE = [7, 9];
     line-height: 1.12;
     letter-spacing: -0.04em;
   }
+  /* Une seule langue : les deux grandes phrases se centrent, les paragraphes gardent leur marge. */
+  :root:not(:has(#language-both:checked)) .large p {
+    text-align: center;
+  }
   .signature {
     margin-top: 5rem;
   }
-  .label {
-    margin-top: 1rem;
+  .credit {
+    margin-top: 2.5rem;
+    text-align: center;
   }
 
   @media (min-width: 48rem) {
@@ -111,10 +111,14 @@ const LARGE = [7, 9];
       font-size: min((100cqi - var(--gutter)) / 2 / 16, 2.25rem);
       text-wrap: balance;
     }
-    /* Une seule langue : une colonne de 25 caractères chinois, sur la même marge que le reste. */
+    /* Une seule langue : la même colonne, au centre. Sa largeur ne change pas, donc ses lignes
+       non plus : le texte glisse sans se recomposer. */
+    :root:not(:has(#language-both:checked)) section > * {
+      width: calc((100cqi - var(--gutter)) / 2);
+      margin-inline: auto;
+    }
     :root:not(:has(#language-both:checked)) .facing {
       display: block;
-      max-width: 43.75rem;
     }
   }
 </style>

@@ -32,33 +32,66 @@ import { LANGUAGE_MODES } from "../site.ts";
 <script>
   const languageSwitch = document.querySelector("#language-switch")!;
   const landmarks = [...document.querySelectorAll("main > header, main > section, #manifeste li")];
-  let kept: { element: Element; top: number } | undefined;
+  const texts = document.querySelectorAll<HTMLElement>("main [data-text], #manifeste .number");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let previous: HTMLInputElement | null = null;
+  let chosen: HTMLInputElement | null = null;
 
-  /** Retient le passage en cours de lecture, avant que le choix ne change la page. */
-  function keepPlace() {
-    const element = landmarks.findLast(
+  /** Un geste part du dernier choix, même si la page ne l'a pas encore montré. */
+  function remember() {
+    show();
+    previous = languageSwitch.querySelector("input:checked");
+  }
+  languageSwitch.addEventListener("pointerdown", remember);
+  languageSwitch.addEventListener("keydown", remember);
+
+  /** Montre la langue choisie, et garde à sa place le passage en cours de lecture. */
+  function show() {
+    if (!chosen) return;
+    const passage = landmarks.findLast(
       (landmark) => landmark.getBoundingClientRect().top < innerHeight / 4,
     );
-    kept = element && { element, top: element.getBoundingClientRect().top };
+    const top = passage?.getBoundingClientRect().top ?? 0;
+    chosen.checked = true;
+    chosen = null;
+    if (passage) {
+      scrollBy({ top: passage.getBoundingClientRect().top - top, behavior: "instant" });
+    }
   }
 
-  languageSwitch.addEventListener("pointerdown", keepPlace);
-  languageSwitch.addEventListener("keydown", keepPlace);
+  /** Nomme les textes à l'écran : le navigateur fait glisser ceux qui restent. */
+  function nameVisibleTexts() {
+    texts.forEach((text, index) => {
+      const { top, bottom, width } = text.getBoundingClientRect();
+      const visible = width > 0 && bottom > 0 && top < innerHeight;
+      text.style.viewTransitionName = visible && !still.matches ? `text-${index}` : "";
+    });
+  }
+
   languageSwitch.addEventListener("change", (event) => {
-    if (kept) {
-      const top = kept.element.getBoundingClientRect().top - kept.top;
-      scrollBy({ top, behavior: "instant" });
-    }
+    const input = event.target as HTMLInputElement;
     try {
-      localStorage.setItem("language", (event.target as HTMLInputElement).value);
+      localStorage.setItem("language", input.value);
     } catch {
       // Stockage refusé : le choix vaut pour cette visite.
     }
+    if (!previous) return;
+    /* L'ancienne langue revient le temps d'être photographiée : elle n'est jamais repeinte. */
+    chosen = input;
+    previous.checked = true;
+    if (!document.startViewTransition) return show();
+    nameVisibleTexts();
+    const transition = document.startViewTransition(show);
+    /* Un second choix, plus rapide, interrompt le premier. */
+    transition.ready.catch(() => {});
+    transition.finished.then(() => texts.forEach((text) => (text.style.viewTransitionName = "")));
   });
 </script>
 
 <style>
   .switch {
+    --option: 3rem;
+    view-transition-name: language-switch;
     position: sticky;
     z-index: 2;
     top: 1.25rem;
@@ -70,6 +103,29 @@ import { LANGUAGE_MODES } from "../site.ts";
     border-radius: 99px;
     background: var(--paper);
   }
+  /* L'encre glisse d'un choix à l'autre. */
+  .switch::before {
+    content: "";
+    position: absolute;
+    width: var(--option);
+    height: 2.25rem;
+    border-radius: 99px;
+    background: var(--ink);
+    transition: translate var(--fast) var(--decelerate);
+  }
+  .switch:has(#language-both:checked)::before {
+    translate: 100%;
+  }
+  .switch:has(#language-fr:checked)::before {
+    translate: 200%;
+  }
+  /* Pendant le changement de langue, la pastille se montre telle quelle, sans fondu. */
+  :global(::view-transition-old(language-switch)) {
+    display: none;
+  }
+  :global(::view-transition-new(language-switch)) {
+    animation: none;
+  }
   legend {
     position: absolute;
     clip-path: inset(50%);
@@ -79,15 +135,18 @@ import { LANGUAGE_MODES } from "../site.ts";
     white-space: nowrap;
   }
   label {
+    position: relative;
     display: grid;
     place-items: center;
-    min-width: 3rem;
+    width: var(--option);
     height: 2.25rem;
     border-radius: 99px;
     font:
-      1.125rem / 1 "TW-Kai",
-      serif;
+      1.125rem / 1 "Geist Mono",
+      "TW-Kai",
+      monospace;
     cursor: pointer;
+    transition: color var(--immediate) linear;
   }
   input {
     position: absolute;
@@ -95,17 +154,23 @@ import { LANGUAGE_MODES } from "../site.ts";
   }
   /* Sur deux colonnes, la pastille tient dans la gouttière et ne couvre pas le texte. */
   @media (min-width: 48rem) {
+    .switch {
+      --option: 2.375rem;
+    }
     label {
-      min-width: 2.375rem;
       font-size: 1rem;
     }
   }
   label:has(:checked) {
     color: var(--paper);
-    background: var(--ink);
   }
   label:has(:focus-visible) {
-    outline: 2px solid;
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .switch::before {
+      transition: none;
+    }
   }
 </style>

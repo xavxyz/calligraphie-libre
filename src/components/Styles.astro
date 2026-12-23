@@ -13,13 +13,13 @@ const styles = FIVE_STYLES.map((style, index) => ({ ...style, Written: WRITTEN[i
 
 <section class="section" aria-label="Les cinq styles et le sixième">
   <ul>
-    {styles.map(({ zh, fr, Written }) => (
-      <li>
+    {styles.map(({ zh, fr, Written }, order) => (
+      <li style={`--order: ${order}`} data-appear>
         <Written class="written" role="img" aria-label={zh} lang="zh-Hans" />
         <span data-text="fr">{fr}</span>
       </li>
     ))}
-    <li class="sixth">
+    <li class="sixth" style={`--order: ${styles.length}`} data-appear>
       <span class="chinese" lang="zh-Hans">
         {SIXTH_STYLE.zh}
       </span>

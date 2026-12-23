@@ -44,5 +44,23 @@ const description = `${manifesto.title}. ${manifesto.frenchTitle}`;
       </main>
     </div>
     <Ending />
+    <script>
+      /* Ce qui est sous l'écran attend d'y entrer pour paraître ; ce qu'on voit déjà ne bouge pas. */
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const { isIntersecting, target } of entries) {
+            if (!isIntersecting) continue;
+            target.classList.replace("waiting", "appearing");
+            observer.unobserve(target);
+          }
+        },
+        { rootMargin: "0px 0px -10% 0px" },
+      );
+      for (const element of document.querySelectorAll("[data-appear]")) {
+        if (element.getBoundingClientRect().top < innerHeight) continue;
+        element.classList.add("waiting");
+        observer.observe(element);
+      }
+    </script>
   </body>
 </html>

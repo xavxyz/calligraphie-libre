@@ -25,7 +25,11 @@ for (const language of ["zh", "fr"] as const) {
 }
 
 page("script, style").remove();
-const undrawn = undrawnCharacters(page("body").text(), Object.values(FONT_FILES).map(openFont));
+/* L'emoji du sélecteur est dessiné par le système, pas par une police du site. */
+const text = page("body")
+  .text()
+  .replace(/\p{Extended_Pictographic}/gu, "");
+const undrawn = undrawnCharacters(text, Object.values(FONT_FILES).map(openFont));
 if (undrawn.length > 0) problems.push(`Aucune police servie ne dessine : ${undrawn.join(" ")}`);
 
 if (problems.length > 0) {

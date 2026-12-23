@@ -4,19 +4,23 @@ export const SITE_URL = "https://calligraphie-libre.fr";
 export const SITE_NAME = { zh: "自由書法", fr: "Calligraphie libre" };
 
 export const LANGUAGE_MODES = [
-  { value: "both", label: "法中", name: "Français et chinois" },
-  { value: "fr", label: "法", name: "Français" },
   { value: "zh", label: "中", name: "Chinois" },
+  { value: "both", label: "🤝", name: "Chinois et français" },
+  { value: "fr", label: "FR", name: "Français" },
 ] as const;
 
 /**
- * La signature du manifeste en français. Le nom suit la traduction (« Écrit par Shanshan SUN ») ;
+ * La signature du manifeste en français. Le nom suit la traduction (« Écrit par Shanshan SUN »),
+ * avec les tons du pinyin ;
  * le lieu et la date n'y sont pas : ils sont traduits ici, pas par 山山.
  */
-export const FRENCH_SIGNATURE = { author: "Shanshan SUN", place: "à Paris", date: "juillet 2004" };
+export const FRENCH_SIGNATURE = { author: "Shānshān SŪN", place: "à Paris", date: "juillet 2004" };
 
-/** Qui a revu la traduction de 山山 (voir REVISIONS dans manifesto.ts). */
-export const REVISER = "戈泽宇";
+/** Qui a traduit, et qui a revu la traduction (voir REVISIONS dans manifesto.ts). */
+export const TRANSLATION_CREDIT = {
+  zh: "山山译，戈泽宇校",
+  fr: "Traduction de Shānshān, revue par Xavier CAZALOT",
+};
 
 export const SIBLING_SITE_URL = "https://beishanlinshui.netlify.app";
 

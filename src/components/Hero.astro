@@ -2,7 +2,7 @@
 import { FONT_FILES, openFont } from "../fonts.ts";
 import { manifesto } from "../manifesto.ts";
 import { SITE_NAME } from "../site.ts";
-import Shanshan from "./Shanshan.astro";
+import Pairs from "./Pairs.astro";
 
 /*
  * Les deux noms du site vont d'une marge à l'autre, l'encre au bord. Le chinois, en traditionnel,
@@ -28,8 +28,10 @@ const characters = [...SITE_NAME.zh].map((character, index) => {
 });
 const chineseWidth = characters.reduce((sum, { ink }) => sum + ink, GAP * (characters.length - 1));
 
-/** Un titre tient en deux lignes, coupé après ses deux-points. */
+/** Un titre tient en deux lignes, coupé après ses deux-points ; chacune est suivie de sa traduction. */
 const lines = (title: string) => title.split(/(?<=：|: )/);
+const frenchLines = lines(manifesto.frenchTitle);
+const titles = lines(manifesto.title).map((zh, index) => ({ zh, fr: frenchLines[index]! }));
 
 const frenchRun = geistMono.layout(SITE_NAME.fr);
 const frenchBefore = em(geistMono, frenchRun.bbox.minX);
@@ -40,30 +42,21 @@ const frenchWidth =
 <header class="hero">
   <h1>
     <span class="name name--chinese" lang="zh-Hant" style={`--width: ${chineseWidth}`}>
-      {characters.map(({ character, before, after }) => (
-        <span style={`margin-inline: ${before}em ${after}em`}>{character}</span>
+      {characters.map(({ character, before, after }, order) => (
+        <span class="appearing" style={`margin-inline: ${before}em ${after}em; --order: ${order}`}>
+          {character}
+        </span>
       ))}
     </span>{" "}
     <span
-      class="name name--french"
-      style={`--width: ${frenchWidth}; --before: ${-frenchBefore}em; letter-spacing: ${TRACKING}em`}
+      class="name name--french appearing"
+      style={`--order: ${characters.length}; --width: ${frenchWidth}; --before: ${-frenchBefore}em; letter-spacing: ${TRACKING}em`}
     >
       {SITE_NAME.fr}
     </span>
   </h1>
-  <div class="titles facing">
-    <p data-text="fr">
-      {lines(manifesto.frenchTitle).map((line) => (
-        <span>{line}</span>
-      ))}
-    </p>
-    <p lang="zh-Hans" data-text="zh">
-      {lines(manifesto.title).map((line) => (
-        <span>
-          <Shanshan text={line} />
-        </span>
-      ))}
-    </p>
+  <div class="titles appearing" style={`--order: ${characters.length + 1}`}>
+    <Pairs pairs={titles} />
   </div>
 </header>
 
@@ -91,31 +84,6 @@ const frenchWidth =
     line-height: 1.2;
   }
   .titles {
-    --column: 100cqi;
-    display: grid;
-    row-gap: 1.5rem;
     margin-top: clamp(2.5rem, 4.5vw, 4.5rem);
-    /* Les deux lignes françaises tombent en face des deux chinoises. */
-    line-height: calc(1.5 * var(--size-chinese));
-    text-align: center;
-  }
-  .titles p > span {
-    display: block;
-    white-space: nowrap;
-  }
-  /* « le sixième style de la calligraphie chinoise » : 44 signes de 0,6 em sur une ligne. */
-  .titles [data-text="fr"] {
-    font-size: min(var(--size-french), var(--column) / 26.5);
-  }
-  .titles [data-text="zh"] {
-    font-size: var(--size-chinese);
-  }
-  @media (min-width: 48rem) {
-    .titles {
-      --column: (100cqi - var(--gutter)) / 2;
-    }
-    :root:not(:has(#language-both:checked)) .titles {
-      display: block;
-    }
   }
 </style>

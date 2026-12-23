@@ -1,0 +1,37 @@
+---
+import Shanshan from "./Shanshan.astro";
+
+/** Des lignes courtes, centrées, chacune suivie de sa traduction. */
+type Props = { pairs: { zh: string; fr: string }[] };
+---
+
+<div class="pairs">
+  {Astro.props.pairs.map(({ zh, fr }) => (
+    <div>
+      <p lang="zh-Hans" data-text="zh">
+        <Shanshan text={zh} />
+      </p>
+      <p lang="fr" data-text="fr">
+        {fr}
+      </p>
+    </div>
+  ))}
+</div>
+
+<style>
+  .pairs {
+    display: grid;
+    row-gap: 0.75rem;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+  }
+  /* « le sixième style de la calligraphie chinoise » : 44 signes de 0,6 em sur une ligne. */
+  [data-text="fr"] {
+    font-size: min(var(--size-french), 100cqi / 26.5);
+  }
+  /* La signature chinoise, la plus longue, tient aussi sur une ligne. */
+  [data-text="zh"] {
+    font-size: min(var(--size-chinese), 100cqi / 14.5);
+  }
+</style>

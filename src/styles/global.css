@@ -24,6 +24,14 @@
   --gutter: clamp(2rem, 9vw, 9rem);
   --between: clamp(8rem, 18vw, 16rem);
 
+  /* Durées et courbes de « Animation at Work » (Rachel Nabors), chapitre 3. */
+  --immediate: 100ms;
+  --fast: 300ms;
+  --slower: 400ms;
+  --decelerate: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-between: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --rise: 0.75rem;
+
   background: var(--paper);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -94,7 +102,7 @@ a {
   margin: var(--between) var(--edge) 0;
 }
 
-/* Le français à gauche, le chinois à droite. */
+/* Le chinois à gauche, le français à droite. */
 @media (min-width: 48rem) {
   .facing {
     display: grid;
@@ -110,8 +118,41 @@ a {
   display: none;
 }
 
+/* Un texte paraît une fois, en montant à sa place ; --order le fait attendre son tour. */
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise));
+  }
+}
+.appearing {
+  animation: appear var(--slower) var(--decelerate) calc(var(--order, 0) * var(--immediate))
+    backwards;
+}
+@media screen {
+  .waiting {
+    opacity: 0;
+  }
+}
+
+/* Changement de langue : le texte qui reste glisse à sa place, l'autre paraît ou s'efface. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(*) {
+  animation-duration: var(--slower);
+  animation-timing-function: var(--ease-between);
+}
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--fast);
+  animation-timing-function: linear;
+}
+
+/* Sans mouvement : il ne reste que des fondus. */
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --rise: 0;
     scroll-behavior: auto;
   }
 }

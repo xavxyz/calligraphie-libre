@@ -27,6 +27,10 @@ Les mots que la page reprend du manifeste (noms des styles, épigraphe) sont dan
 
 Le chinois est en TW-Kai, réduite aux caractères du site. Un caractère chinois nouveau dans `src/site.ts` ou dans le manifeste demande de relancer `pnpm fonts`, avec `bei-shan-lin-shui` à côté. Le français est en Geist Mono. Les deux sont sous licence OFL 1.1, dont le texte est dans `public/licences`.
 
+## Les animations
+
+Les durées et les courbes sont dans `src/styles/global.css`, d'après _Animation at Work_ de Rachel Nabors. Un élément marqué `data-appear` paraît une fois, en entrant à l'écran ; `--order` le fait attendre son tour. Au changement de langue, le texte qui reste glisse à sa place et l'autre s'efface (View Transitions). Avec « réduire les animations », il ne reste que des fondus.
+
 ## Les cinq styles
 
 Dans `src/assets/styles`, chaque style écrit son propre nom. Les tracés viennent de ces sources, mis à l'échelle et posés l'un sous l'autre :
