@@ -1,9 +1,10 @@
 /** Après le build : la page porte les 18 paragraphes au caractère près, et ses polices la dessinent. */
 import { readFileSync } from "node:fs";
 import { load } from "cheerio";
+import { SYSTEM_DRAWN } from "../src/characters.ts";
 import { FONT_FILES, openFont, undrawnCharacters } from "../src/fonts.ts";
 import { manifesto } from "../src/manifesto.ts";
-import { PHRASE, free, sameSource } from "../src/writings.ts";
+import { PHRASE, free, sameSource, writings } from "../src/writings.ts";
 
 const PAGE = "dist/index.html";
 const page = load(readFileSync(PAGE, "utf8"));
@@ -86,6 +87,37 @@ const text = page("body")
   .replace(/\p{Extended_Pictographic}/gu, "");
 const undrawn = undrawnCharacters(text, Object.values(FONT_FILES).map(openFont));
 if (undrawn.length > 0) problems.push(`Aucune police servie ne dessine : ${undrawn.join(" ")}`);
+
+/* La planche montre chaque écriture relevée, une fois, avec sa pièce. */
+const board = load(readFileSync("dist/planche/index.html", "utf8"));
+const boardImage = load(readFileSync("dist/planche.svg", "utf8"), { xml: true });
+const boardPaths = new Set(
+  boardImage("symbol path")
+    .toArray()
+    .map((path) => boardImage(path).attr("d")),
+);
+const boardIds = board("[data-writing]")
+  .toArray()
+  .map((element) => board(element).attr("data-writing"));
+if (boardIds.length !== writings.length || new Set(boardIds).size !== writings.length) {
+  problems.push(`Planche : ${boardIds.length} écritures montrées sur ${writings.length}.`);
+}
+if (boardPaths.size !== writings.length) problems.push("Planche : une écriture manque ou revient.");
+if (
+  board("figcaption")
+    .toArray()
+    .some((caption) => board(caption).text().trim() === "")
+) {
+  problems.push("Planche : une écriture sans sa pièce.");
+}
+board("script, style").remove();
+const undrawnOnBoard = undrawnCharacters(
+  board("body").text().replaceAll(SYSTEM_DRAWN, ""),
+  Object.values(FONT_FILES).map(openFont),
+);
+if (undrawnOnBoard.length > 0) {
+  problems.push(`Planche : aucune police servie ne dessine ${undrawnOnBoard.join(" ")}`);
+}
 
 if (problems.length > 0) {
   console.error(`${PAGE}\n${problems.join("\n")}`);

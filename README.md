@@ -49,7 +49,7 @@ Dans la courante, 行 est vectorisé d'après l'estampage (想行識) ; 書 est 
 
 Le paragraphe 7 (`src/components/Images.astro`) est réglé au carreau jusqu'à sa virgule : la phrase, puis 龍騰虎躍 en régulière. Ensuite viennent huit lignes de 龍騰虎躍, écrites par 戈. Les autres écritures font le champ du bas de page (`src/components/Field.astro`).
 
-Chaque écriture vient d'un scan de `bei-shan-lin-shui` : `scripts/writings.py` la détoure sans la redessiner, et note sa pièce et son cadre dans `src/writings.json`. Les formes régulières, marquées `regular`, ne paraissent pas du côté libre. `pnpm test` échoue si une écriture paraît deux fois. La planche de toutes les écritures et les essais du paragraphe sont dans `prototypes`, bâtis à part.
+Chaque écriture vient d'un scan de `bei-shan-lin-shui` : `scripts/writings.py` la détoure sans la redessiner, et note sa pièce et son cadre dans `src/writings.json`. Les formes régulières, marquées `regular`, ne paraissent pas du côté libre. `pnpm test` échoue si une écriture paraît deux fois. La route `/planche` (`src/pages/planche.astro`) montre toutes les écritures relevées, régulières comprises, avec leur pièce. Les essais du paragraphe sont dans `prototypes`, bâtis à part.
 
 ## Les mots appuyés et les planches
 

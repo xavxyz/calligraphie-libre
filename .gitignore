@@ -6,6 +6,5 @@ dist
 .DS_Store
 # Les captures se refont ; seules celles qu'on montre sont gardées.
 prototypes/captures/*
-!prototypes/captures/planche.png
 !prototypes/captures/question.png
 !prototypes/captures/comparaison-1440.png

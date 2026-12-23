@@ -95,10 +95,7 @@ await Promise.all(
     for (let job; (job = jobs.shift());) await shoot(job);
   }),
 );
-const sheet = await browser.newPage({ viewport: { width: 1700, height: 900 } });
-await sheet.goto(`${origin}/planche/`, { waitUntil: "networkidle" });
-await sheet.screenshot({ path: `${out}/planche.png`, fullPage: true });
-await sheet.setViewportSize({ width: 800, height: 900 });
+const sheet = await browser.newPage({ viewport: { width: 800, height: 900 } });
 await sheet.goto(`${origin}/question/`, { waitUntil: "networkidle" });
 await sheet.screenshot({ path: `${out}/question.png`, fullPage: true });
 await browser.close();
