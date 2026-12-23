@@ -1,6 +1,7 @@
 ---
 import { FONT_FILES, openFont } from "../fonts.ts";
 import { manifesto } from "../manifesto.ts";
+import { GAP } from "../opening.ts";
 import { SITE_NAME } from "../site.ts";
 import Pairs from "./Pairs.astro";
 
@@ -12,8 +13,6 @@ import Pairs from "./Pairs.astro";
 const twKai = openFont(FONT_FILES.twKai);
 const geistMono = openFont(FONT_FILES.geistMono);
 
-/** L'écart d'encre entre deux caractères, en em. */
-const GAP = 0.23;
 const TRACKING = -0.05;
 
 const em = (font: typeof twKai, value: number) => value / font.unitsPerEm;
@@ -63,14 +62,15 @@ const frenchWidth =
 <style>
   .hero {
     container-type: inline-size;
-    /* Le blanc à droite de 自 sort de la marge : il ne doit pas élargir la page. */
+    /* Le blanc à droite de 自 sort de la marge : il ne doit pas élargir la page. On coupe au bord de
+       l'écran, et non à la marge : l'encre y touche, et un arrondi de largeur la rognerait. */
     overflow-x: clip;
-    margin-inline: var(--edge);
+    padding-inline: var(--edge);
     padding-top: 3.5rem;
   }
   .name {
     display: block;
-    font-size: calc(100cqi / var(--width));
+    font-size: calc(100cqi / var(--width) / var(--text-scale));
     font-weight: 400;
     white-space: nowrap;
   }

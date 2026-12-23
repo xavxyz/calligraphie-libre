@@ -1,0 +1,120 @@
+---
+import { rowWidth, startPush } from "../opening.ts";
+---
+
+{/* Après <main>, avant le premier affichage : la vue de loin va du titre à la thèse du dernier paragraphe. */}
+<script is:inline define:vars={{ rowWidth, startPush }}>
+  {
+    const root = document.documentElement;
+    const main = document.querySelector("main");
+    const last = main.querySelector(".thesis");
+    const name = main.querySelector(".name--chinese");
+    /* Sur un téléphone, la page est trop longue : entière, son titre ne se lirait plus. */
+    const phone = matchMedia("(max-width: 47.99rem)");
+    const PHONE_START = 0.3;
+    const pageTop = (element) => {
+      let top = 0;
+      for (let e = element; e; e = e.offsetParent) top += e.offsetTop;
+      return top;
+    };
+    const fit = () => {
+      const height =
+        pageTop(last) +
+        last.offsetHeight -
+        pageTop(main) +
+        (startPush * name.offsetWidth) / rowWidth;
+      const pinned = parseFloat(getComputedStyle(main).top) || 0;
+      /* Un blanc sous la dernière ligne, pour que la page se voie finir. */
+      const room = root.clientHeight * 0.94 - pinned;
+      root.style.setProperty(
+        "--start",
+        Math.min(Math.max(room / height, phone.matches ? PHONE_START : 0), 1).toFixed(4),
+      );
+    };
+    fit();
+    /* La hauteur change avec les polices, la langue et la largeur. */
+    new ResizeObserver(fit).observe(main);
+    addEventListener("resize", fit);
+  }
+</script>
+
+<script>
+  const root = document.documentElement;
+  const reading = document.querySelector<HTMLElement>(".reading")!;
+  /** La longueur du trajet ; nulle quand la page s'ouvre à 100 %. */
+  const measure = () =>
+    parseFloat(getComputedStyle(reading).getPropertyValue("--travel-length")) || 0;
+  let travel = measure();
+  /** On rejoint une ancre ou une ancienne position : la mise en page ne bouge pas d'ici là. */
+  let joining = root.hasAttribute("data-arrived");
+
+  /*
+   * Un écran après l'arrivée, la page quitte l'épinglage : Chrome y décale les animations view()
+   * du puits et de l'aiguille. Les deux mises en page y coïncident, la bascule ne se voit pas.
+   */
+  function follow() {
+    if (joining) return;
+    root.toggleAttribute("data-travelling", scrollY < travel);
+    const arrived = travel > 0 && scrollY > travel + innerHeight;
+    if (arrived === root.hasAttribute("data-arrived")) return;
+    /* La bascule ne déplace rien : l'ancrage du défilement n'a rien à corriger. */
+    root.style.overflowAnchor = "none";
+    root.toggleAttribute("data-arrived", arrived);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => root.style.removeProperty("overflow-anchor")),
+    );
+  }
+
+  /** Va à l'ancre d'après sa place finale : un paragraphe qui paraît est encore un peu plus bas. */
+  function goToTarget() {
+    const target = document.querySelector<HTMLElement>(":target");
+    if (!target) return;
+    let top = -parseFloat(getComputedStyle(target).scrollMarginTop);
+    for (let e: Element | null = target; e instanceof HTMLElement; e = e.offsetParent) {
+      top += e.offsetTop;
+    }
+    scrollTo({ top, behavior: "instant" });
+  }
+
+  /** Les navigateurs n'y vont pas tous au même moment du chargement : on y va soi-même. */
+  function join() {
+    const [navigation] = performance.getEntriesByType("navigation");
+    let saved: string | null = null;
+    try {
+      if ((navigation as PerformanceNavigationTiming).type !== "navigate") {
+        saved = sessionStorage.getItem("reading-position");
+      }
+    } catch {
+      // Stockage refusé : il reste l'ancre.
+    }
+    if (saved === null) goToTarget();
+    else scrollTo({ top: Number(saved), behavior: "instant" });
+    joining = false;
+    root.style.removeProperty("scroll-behavior");
+    follow();
+  }
+
+  addEventListener("scroll", follow, { passive: true });
+  addEventListener("resize", () => {
+    travel = measure();
+    follow();
+  });
+  addEventListener("hashchange", () => {
+    if (scrollY >= travel) return;
+    root.dataset.arrived = "";
+    goToTarget();
+  });
+  addEventListener("pagehide", () => {
+    try {
+      if (travel > 0 && scrollY >= travel) {
+        sessionStorage.setItem("reading-position", String(scrollY));
+      } else sessionStorage.removeItem("reading-position");
+    } catch {
+      // Stockage refusé : la page se rouvrira en haut.
+    }
+  });
+
+  if (!joining) follow();
+  else if (document.readyState === "complete") join();
+  else addEventListener("load", () => requestAnimationFrame(join));
+</script>

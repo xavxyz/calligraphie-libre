@@ -56,7 +56,8 @@ import { LANGUAGE_MODES } from "../site.ts";
     const top = passage?.getBoundingClientRect().top ?? 0;
     chosen.checked = true;
     chosen = null;
-    if (passage) {
+    /* Pendant l'ouverture, défiler ferait zoomer : la page est épinglée, elle ne bouge pas. */
+    if (passage && !document.documentElement.hasAttribute("data-travelling")) {
       scrollBy({ top: passage.getBoundingClientRect().top - top, behavior: "instant" });
     }
   }

@@ -31,6 +31,14 @@ Le chinois est en TW-Kai, réduite aux caractères du site. Un caractère chinoi
 
 Les durées et les courbes sont dans `src/styles/global.css`, d'après _Animation at Work_ de Rachel Nabors. Un élément marqué `data-appear` paraît une fois, en entrant à l'écran ; `--order` le fait attendre son tour. Au changement de langue, le texte qui reste glisse à sa place et l'autre s'efface (View Transitions). Avec « réduire les animations », il ne reste que des fondus.
 
+## L'ouverture
+
+La page s'ouvre vue de loin, du titre à la première phrase du paragraphe 9, avec 自由書法 à la verticale ; sur un téléphone, elle part de 30 %, pour que le titre se lise. Le premier défilement l'agrandit jusqu'à 100 % et couche le titre d'un quart de tour ; ensuite, la page défile normalement. Le trajet du titre est calculé d'après l'encre des glyphes dans `src/opening.ts`, la mise en page et ses animations sont dans `src/components/Opening.astro`, et l'échelle de départ, qui dépend de la fenêtre, dans `src/components/OpeningScroll.astro`. Une ancre ou un rechargement plus bas mènent droit à 100 %. Sans JavaScript, sans animations liées au défilement ou avec « réduire les animations », il n'y a pas d'ouverture.
+
+## Le texte grossi par l'appareil
+
+Un téléphone peut grossir tous les textes. `src/components/TextScale.astro` mesure ce grossissement dans `--text-scale` ; tout texte calé sur une largeur (`cqi`, `cqw`) doit diviser son corps par cette valeur, sinon il sort de l'écran. Le texte de lecture reste grossi.
+
 ## Les cinq styles
 
 Dans `src/assets/styles`, chaque style écrit son propre nom. Les tracés viennent de ces sources, mis à l'échelle et posés l'un sous l'autre :

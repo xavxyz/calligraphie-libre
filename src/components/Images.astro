@@ -67,7 +67,7 @@ import Written from "./Written.astro";
     /* La dernière lettre porte son interlettrage : il déborde sans renvoyer le mot à la ligne. */
     margin-right: calc(-1 * var(--cell));
     padding-left: calc(var(--space) / 2);
-    font-size: calc((var(--cell) - var(--space)) / var(--advance));
+    font-size: calc((var(--cell) - var(--space)) / var(--advance) / var(--text-scale));
     line-height: var(--line);
     letter-spacing: var(--space);
   }
@@ -103,12 +103,12 @@ import Written from "./Written.astro";
     text-align: center;
   }
   .free p:lang(zh) {
-    font-size: calc(var(--width) / 15);
+    font-size: calc(var(--width) / 15 / var(--text-scale));
     line-height: 1.4;
   }
   .free p:lang(fr) {
     margin-top: 0.5rem;
-    font-size: calc(var(--width) / 28);
+    font-size: calc(var(--width) / 28 / var(--text-scale));
     line-height: 1.4;
     letter-spacing: -0.03em;
   }

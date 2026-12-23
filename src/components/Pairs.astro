@@ -28,10 +28,10 @@ type Props = { pairs: { zh: string; fr: string }[] };
   }
   /* « le sixième style de la calligraphie chinoise » : 44 signes de 0,6 em sur une ligne. */
   [data-text="fr"] {
-    font-size: min(var(--size-french), 100cqi / 26.5);
+    font-size: min(var(--size-french), 100cqi / 26.5 / var(--text-scale));
   }
   /* La signature chinoise, la plus longue, tient aussi sur une ligne. */
   [data-text="zh"] {
-    font-size: min(var(--size-chinese), 100cqi / 14.5);
+    font-size: min(var(--size-chinese), 100cqi / 14.5 / var(--text-scale));
   }
 </style>

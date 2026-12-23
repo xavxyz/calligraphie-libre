@@ -208,10 +208,10 @@ const frenchSea = sea(-2 * WAVE * SWELLS - WAVE);
     fill: var(--paper);
   }
   .well text:lang(zh) {
-    font-size: 10px;
+    font-size: calc(10px / var(--text-scale));
   }
   .well text:lang(fr) {
-    font-size: 5.5px;
+    font-size: calc(5.5px / var(--text-scale));
   }
   .fall {
     transform-origin: 50px 50px;
@@ -240,11 +240,11 @@ const frenchSea = sea(-2 * WAVE * SWELLS - WAVE);
     text-anchor: middle;
   }
   .water :lang(zh) text {
-    font-size: 50px;
+    font-size: calc(50px / var(--text-scale));
   }
   .water :lang(fr) text {
     fill: #fff;
-    font-size: 25px;
+    font-size: calc(25px / var(--text-scale));
     mix-blend-mode: difference;
   }
 
