@@ -16,10 +16,13 @@ export const LANGUAGE_MODES = [
  */
 export const FRENCH_SIGNATURE = { author: "Shānshān SŪN", place: "à Paris", date: "juillet 2004" };
 
-/** Qui a traduit, et qui a revu la traduction (voir REVISIONS dans manifesto.ts). */
-export const TRANSLATION_CREDIT = {
-  zh: "山山译，戈泽宇校",
-  fr: "Traduction de Shānshān, revue par Xavier CAZALOT",
+/**
+ * Le crédit du colophon. Les deux lignes nomment la page de 戈泽宇 (布局, la disposition, mot du paragraphe 1) ;
+ * le chinois crédite aussi 山山 de la traduction, le français du texte.
+ */
+export const CREDIT = {
+  zh: "山山译，戈泽宇布局",
+  fr: "Texte de Shānshān, page de Xavier CAZALOT",
 };
 
 export const SIBLING_SITE_URL = "https://beishanlinshui.netlify.app";
@@ -27,3 +30,6 @@ export const SIBLING_SITE_URL = "https://beishanlinshui.netlify.app";
 /** L'estampage d'où viennent 行 et 書 de src/assets/styles/xing.svg. */
 export const RUNNING_SCRIPT_URL =
   "https://commons.wikimedia.org/wiki/File:NPM-故帖000014_宋拓聖教序_冊.pdf";
+
+/** La licence de cet estampage. */
+export const CC_BY_URL = "https://creativecommons.org/licenses/by/4.0/deed.fr";

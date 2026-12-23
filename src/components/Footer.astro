@@ -1,0 +1,30 @@
+---
+import { CC_BY_URL, RUNNING_SCRIPT_URL, SIBLING_SITE_URL } from "../site.ts";
+import CharacterIndex from "./CharacterIndex.astro";
+---
+
+<footer>
+  <CharacterIndex />
+  <p class="credits label">
+    <span>
+      Polices <a href="/licences/TW-Kai.OFL.txt">TW-Kai</a>,{" "}
+      <a href="/licences/Geist.OFL.txt">Geist Mono</a> et{" "}
+      <a href="/licences/LiuJianMaoCao.OFL.txt">Liu Jian Mao Cao</a>, licence OFL 1.1
+    </span>
+    <span>
+      Courante d'après un <a href={RUNNING_SCRIPT_URL}>estampage du Shengjiao xu</a>, National
+      Palace Museum, Taipei, <a href={CC_BY_URL}>CC BY 4.0</a>
+    </span>
+    <a href={SIBLING_SITE_URL}>beishanlinshui.netlify.app</a>
+  </p>
+</footer>
+
+<style>
+  .credits {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin: 6rem var(--edge) 2rem;
+  }
+</style>

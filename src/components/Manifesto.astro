@@ -1,18 +1,9 @@
 ---
 import { manifesto } from "../manifesto.ts";
-import { FRENCH_SIGNATURE, TRANSLATION_CREDIT } from "../site.ts";
-import Pairs from "./Pairs.astro";
 import Phrases from "./Phrases.astro";
-import Shanshan from "./Shanshan.astro";
 
 /** Les deux paragraphes d'une phrase, montrés en grand. */
 const LARGE = [7, 9];
-
-/** La signature tient en une ligne par langue. */
-const signature = {
-  zh: [manifesto.author, manifesto.place, manifesto.date].join("，"),
-  fr: [FRENCH_SIGNATURE.author, FRENCH_SIGNATURE.place, FRENCH_SIGNATURE.date].join(", "),
-};
 ---
 
 <section class="section" aria-label="Le manifeste">
@@ -33,17 +24,6 @@ const signature = {
       </li>
     ))}
   </ol>
-  <div class="signature" data-appear>
-    <Pairs pairs={[signature]} />
-  </div>
-  <div class="credit label">
-    <p lang="zh-Hans" data-text="zh">
-      <Shanshan text={TRANSLATION_CREDIT.zh} />
-    </p>
-    <p lang="fr" data-text="fr">
-      {TRANSLATION_CREDIT.fr}
-    </p>
-  </div>
 </section>
 
 <style>
@@ -90,13 +70,6 @@ const signature = {
   }
   /* Une seule langue : les deux grandes phrases se centrent, les paragraphes gardent leur marge. */
   :root:not(:has(#language-both:checked)) .large p {
-    text-align: center;
-  }
-  .signature {
-    margin-top: 5rem;
-  }
-  .credit {
-    margin-top: 2.5rem;
     text-align: center;
   }
 

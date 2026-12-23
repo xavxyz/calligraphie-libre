@@ -148,7 +148,7 @@ const count = ({ occurrences, paragraphs }: IndexedCharacter) =>
     display: flex;
     gap: 1.25rem;
     align-items: end;
-    padding-block: 5rem 1rem;
+    padding-block: 1.5rem 1rem;
     background: var(--paper);
   }
   .specimen {
@@ -173,7 +173,7 @@ const count = ({ occurrences, paragraphs }: IndexedCharacter) =>
   button {
     aspect-ratio: 1;
     /* Une case atteinte au clavier ne passe pas sous l'examen collé en haut. */
-    scroll-margin-top: 13rem;
+    scroll-margin-top: 9.5rem;
     padding: 0;
     border: 0;
     color: inherit;
@@ -195,7 +195,7 @@ const count = ({ occurrences, paragraphs }: IndexedCharacter) =>
     }
     .inspector {
       display: block;
-      padding-block: 6rem 0;
+      padding-block: 2rem 0;
     }
     .specimen {
       font-size: min((100cqi - var(--gutter)) / 2, 80svh);
@@ -203,7 +203,7 @@ const count = ({ occurrences, paragraphs }: IndexedCharacter) =>
     .table {
       grid-template: repeat(var(--rows-8), auto) / repeat(8, 1fr);
       width: auto;
-      margin: 6rem 0 0;
+      margin: 2rem 0 0;
     }
   }
   /* Quinze colonnes de quinze : la table a la taille du caractère qu'elle montre. */

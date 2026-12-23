@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
-import CharacterIndex from "../components/CharacterIndex.astro";
-import Ending from "../components/Ending.astro";
+import Colophon from "../components/Colophon.astro";
+import Footer from "../components/Footer.astro";
 import Hero from "../components/Hero.astro";
 import LanguageSwitch from "../components/LanguageSwitch.astro";
 import Manifesto from "../components/Manifesto.astro";
@@ -33,17 +33,17 @@ const description = `${manifesto.title}. ${manifesto.frenchTitle}`;
     <link rel="preload" href={geistMono} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    {/* La pastille suit la lecture et s'arrête avec elle : la fin de la page reste nue. */}
+    {/* La pastille suit la lecture et s'arrête avec elle, au colophon. */}
     <div>
       <LanguageSwitch />
       <main>
         <Hero />
         <Styles />
         <Manifesto />
-        <CharacterIndex />
+        <Colophon />
       </main>
     </div>
-    <Ending />
+    <Footer />
     <script>
       /* Ce qui est sous l'écran attend d'y entrer pour paraître ; ce qu'on voit déjà ne bouge pas. */
       const observer = new IntersectionObserver(
