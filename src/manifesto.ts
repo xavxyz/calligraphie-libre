@@ -40,8 +40,7 @@ const manifestoSchema = z
     })),
   }));
 
-export type Manifesto = z.infer<typeof manifestoSchema>;
-export type Paragraph = Manifesto["paragraphs"][number];
+type Manifesto = z.infer<typeof manifestoSchema>;
 
 function readManifesto(): Manifesto {
   const parsed = manifestoSchema.safeParse(parse(readFileSync(MANIFESTO_FILE, "utf8")));
@@ -52,7 +51,7 @@ function readManifesto(): Manifesto {
 export const manifesto = readManifesto();
 
 /** Un passage chinois du manifeste et sa traduction, avec le paragraphe qui les porte. */
-export type Passage = { paragraph: number; zh: string; fr: string };
+type Passage = { paragraph: number; zh: string; fr: string };
 
 /** Rend le passage s'il se lit au caractère près dans son paragraphe, sinon fait échouer le build. */
 export function cite(passage: Passage): Passage {

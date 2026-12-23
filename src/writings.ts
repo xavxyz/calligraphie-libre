@@ -32,10 +32,7 @@ export function freeOf(character: string): Writing[] {
   return DRAGONS.map((index) => set[index]!);
 }
 
-/** Les caractères assez récrits pour porter seuls le prototype B. */
-export const CARRIERS = { long: "龍", teng: "騰", yue: "躍", hu: "虎" } as const;
-
-/** Le champ de C : les caractères alternent, pour que deux 龍 ne se touchent pas. */
+/** Toutes les écritures libres : les caractères alternent, pour que deux 龍 ne se touchent pas. */
 export const field = (() => {
   const groups = [...new Set(free.map(({ character }) => character))].map(freeOf);
   const placed = groups.flatMap((group) =>

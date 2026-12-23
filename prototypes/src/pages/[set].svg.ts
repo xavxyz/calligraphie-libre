@@ -1,5 +1,6 @@
 import type { APIRoute, GetStaticPaths } from "astro";
-import { CARRIERS, field, freeOf, sprite } from "../../../src/writings.ts";
+import { field, freeOf, sprite } from "../../../src/writings.ts";
+import { CARRIERS } from "../carriers.ts";
 
 /** Une seule image par prototype, avec ses seules écritures. */
 export const getStaticPaths = (() => [

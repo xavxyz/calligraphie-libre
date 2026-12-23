@@ -1,7 +1,7 @@
 ---
 import B from "../../components/B.astro";
 import Page from "../../components/Page.astro";
-import { CARRIERS } from "../../../../src/writings.ts";
+import { CARRIERS } from "../../carriers.ts";
 
 export const getStaticPaths = () =>
   (Object.keys(CARRIERS) as (keyof typeof CARRIERS)[]).map((carrier) => ({

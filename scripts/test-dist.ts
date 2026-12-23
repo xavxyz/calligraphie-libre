@@ -8,6 +8,7 @@ import { PHRASE, free, sameSource, writings } from "../src/writings.ts";
 
 const PAGE = "dist/index.html";
 const page = load(readFileSync(PAGE, "utf8"));
+const fonts = Object.values(FONT_FILES).map(openFont);
 const problems: string[] = [];
 
 /** Le texte d'un paragraphe, planches réunies, sans les tours du puits que l'on n'entend pas. */
@@ -61,13 +62,15 @@ if (
   problems.push("Une écriture manque, ou paraît deux fois.");
 }
 const sources = written.map((id) => free.find((writing) => writing.id === id));
-sources.forEach((a, index) => {
-  if (!a) return problems.push(`${written[index]} n'est pas une forme libre relevée.`);
+for (const [index, a] of sources.entries()) {
+  if (!a) {
+    problems.push(`${written[index]} n'est pas une forme libre relevée.`);
+    continue;
+  }
   for (const b of sources.slice(0, index)) {
     if (b && sameSource(a, b)) problems.push(`${a.id} et ${b.id} : la même écriture.`);
   }
-  return undefined;
-});
+}
 for (const row of image.find(".phrases .row").toArray()) {
   const read = page(row)
     .find("[data-writing]")
@@ -85,7 +88,7 @@ page("script, style").remove();
 const text = page("body")
   .text()
   .replace(/\p{Extended_Pictographic}/gu, "");
-const undrawn = undrawnCharacters(text, Object.values(FONT_FILES).map(openFont));
+const undrawn = undrawnCharacters(text, fonts);
 if (undrawn.length > 0) problems.push(`Aucune police servie ne dessine : ${undrawn.join(" ")}`);
 
 /* La planche montre chaque écriture relevée, une fois, avec sa pièce. */
@@ -111,10 +114,7 @@ if (
   problems.push("Planche : une écriture sans sa pièce.");
 }
 board("script, style").remove();
-const undrawnOnBoard = undrawnCharacters(
-  board("body").text().replaceAll(SYSTEM_DRAWN, ""),
-  Object.values(FONT_FILES).map(openFont),
-);
+const undrawnOnBoard = undrawnCharacters(board("body").text().replaceAll(SYSTEM_DRAWN, ""), fonts);
 if (undrawnOnBoard.length > 0) {
   problems.push(`Planche : aucune police servie ne dessine ${undrawnOnBoard.join(" ")}`);
 }

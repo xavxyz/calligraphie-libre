@@ -5,7 +5,8 @@ rien n'est redessiné, redressé ni déformé.
 
   uv run --with pillow,numpy,scipy,potracer,fonttools scripts/writings.py
 """
-import json, sys
+import json
+import sys
 from collections import Counter
 from multiprocessing import Pool
 import numpy as np
@@ -158,11 +159,13 @@ def relever(sheet):
     out = []
     im = np.asarray(Image.open(f"{PIECES}/{piece}/images/{image}.jpg").convert("RGB")).astype(int)
     rouge = im[..., 0] - im[..., 1:].min(axis=2) > 45
-    g = im.mean(axis=2); g[rouge] = 255
+    g = im.mean(axis=2)
+    g[rouge] = 255
     g = nd.gaussian_filter(g, 0.8)
     for rang, cadre in enumerate(cadres):
         ch = cadre[0].lstrip("=!")
-        if cadre[0][0] == "!": continue
+        if cadre[0][0] == "!":
+            continue
         x0, y0, x1, y1 = [round(v) for v in ((cadre[1] - dx) * k, (cadre[2] - dy) * k, (cadre[3] - dx) * k, (cadre[4] - dy) * k)]
         x0, y0 = max(x0, 0), max(y0, 0)
         crop = g[y0:y1, x0:x1]
@@ -173,18 +176,25 @@ def relever(sheet):
         m = 60  # on regarde autour du cadre pour ne pas couper un trait qui en sort
         Y0, X0 = max(y0 - m, 0), max(x0 - m, 0)
         win = mask[Y0:y1 + m, X0:x1 + m]
-        inside = np.zeros_like(win); inside[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0] = True
+        inside = np.zeros_like(win)
+        inside[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0] = True
         for a, b, c, d, quoi, r in sauf:
-            if (cadre[0], rang) != (quoi, r): continue
+            if (cadre[0], rang) != (quoi, r):
+                continue
             inside[round((b - dy) * k) - Y0:round((d - dy) * k) - Y0, round((a - dx) * k) - X0:round((c - dx) * k) - X0] = False
         lab, n = nd.label(win, np.ones((3, 3)))
-        aire = np.bincount(lab.ravel(), minlength=n + 1); dans = np.bincount(lab[inside], minlength=n + 1)
+        aire = np.bincount(lab.ravel(), minlength=n + 1)
+        dans = np.bincount(lab[inside], minlength=n + 1)
         keep = np.zeros_like(win)
         for i in range(1, n + 1):
-            if aire[i] < 90: continue
+            if aire[i] < 90:
+                continue
             part = dans[i] / aire[i]
-            if part >= 0.8: keep |= lab == i
-            elif part > 0.2 and dans[i] > 1500: keep |= (lab == i) & inside; print("coupé au cadre :", ch, piece, image, round(part, 2), file=sys.stderr)
+            if part >= 0.8:
+                keep |= lab == i
+            elif part > 0.2 and dans[i] > 1500:
+                keep |= (lab == i) & inside
+                print("coupé au cadre :", ch, piece, image, round(part, 2), file=sys.stderr)
         yy, xx = np.nonzero(keep)
         keep = keep[yy.min():yy.max() + 1, xx.min():xx.max() + 1]
         h, w = keep.shape

@@ -1,6 +1,5 @@
 ---
 import { manifesto } from "../manifesto.ts";
-import { STRESSES } from "../passages.ts";
 import Emphasis from "./Emphasis.astro";
 import Images from "./Images.astro";
 import Plates from "./Plates.astro";
@@ -10,7 +9,6 @@ const PLATED = new Map([
   [7, Images],
   [9, Plates],
 ]);
-const stressed = new Set(STRESSES.map(({ paragraph }) => paragraph));
 ---
 
 <section class="section" aria-label="Le manifeste">
@@ -31,18 +29,10 @@ const stressed = new Set(STRESSES.map(({ paragraph }) => paragraph));
           ) : (
             <div class="facing">
               <p lang="zh-Hans" data-text="zh">
-                {stressed.has(number) ? (
-                  <Emphasis text={zh} paragraph={number} language="zh" />
-                ) : (
-                  zh
-                )}
+                <Emphasis text={zh} paragraph={number} language="zh" />
               </p>
               <p lang="fr" data-text="fr">
-                {stressed.has(number) ? (
-                  <Emphasis text={fr} paragraph={number} language="fr" />
-                ) : (
-                  fr
-                )}
+                <Emphasis text={fr} paragraph={number} language="fr" />
               </p>
             </div>
           )}

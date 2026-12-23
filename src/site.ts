@@ -11,8 +11,7 @@ export const LANGUAGE_MODES = [
 
 /**
  * La signature du manifeste en français. Le nom suit la traduction (« Écrit par Shanshan SUN »),
- * avec les tons du pinyin ;
- * le lieu et la date n'y sont pas : ils sont traduits ici, pas par 山山.
+ * avec les tons du pinyin ; le lieu et la date n'y sont pas : ils sont traduits ici, pas par 山山.
  */
 export const FRENCH_SIGNATURE = { author: "Shānshān SŪN", place: "à Paris", date: "juillet 2004" };
 

@@ -1,14 +1,14 @@
 ---
 import { FONT_FILES, openFont } from "../fonts.ts";
 import { manifesto } from "../manifesto.ts";
-import { GAP } from "../opening.ts";
+import { GAP, rowWidth } from "../opening.ts";
 import { SITE_NAME } from "../site.ts";
 import Pairs from "./Pairs.astro";
 
 /*
  * Les deux noms du site vont d'une marge à l'autre, l'encre au bord. Le chinois, en traditionnel,
- * se lit de droite à gauche : 自 est au bord droit. Chaque caractère est
- * placé d'après le dessin de son glyphe, et non d'après son carré, dont le blanc varie.
+ * se lit de droite à gauche : 自 est au bord droit. Chaque caractère est placé d'après le dessin
+ * de son glyphe, et non d'après son carré, dont le blanc varie.
  */
 const twKai = openFont(FONT_FILES.twKai);
 const geistMono = openFont(FONT_FILES.geistMono);
@@ -22,10 +22,8 @@ const characters = [...SITE_NAME.zh].map((character, index) => {
     character,
     before: em(twKai, -bbox.minX),
     after: em(twKai, bbox.maxX - advanceWidth) + (index > 0 ? GAP : 0),
-    ink: em(twKai, bbox.maxX - bbox.minX),
   };
 });
-const chineseWidth = characters.reduce((sum, { ink }) => sum + ink, GAP * (characters.length - 1));
 
 /** Un titre tient en deux lignes, coupé après ses deux-points ; chacune est suivie de sa traduction. */
 const lines = (title: string) => title.split(/(?<=：|: )/);
@@ -40,7 +38,7 @@ const frenchWidth =
 
 <header class="hero">
   <h1>
-    <span class="name name--chinese" lang="zh-Hant" style={`--width: ${chineseWidth}`}>
+    <span class="name name--chinese" lang="zh-Hant" style={`--width: ${rowWidth}`}>
       {characters.map(({ character, before, after }, order) => (
         <span class="appearing" style={`margin-inline: ${before}em ${after}em; --order: ${order}`}>
           {character}
