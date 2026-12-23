@@ -1,6 +1,6 @@
 /**
  * Tire les polices du site : TW-Kai, prise dans le dépôt voisin et réduite aux caractères
- * montrés, puis Geist et Geist Mono, prises dans le paquet npm et réduites au français.
+ * montrés, puis Geist Mono, prise dans le paquet npm et réduite au français.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import subsetFont from "subset-font";
@@ -8,7 +8,6 @@ import { chineseCharacters } from "../src/characters.ts";
 import { FONT_FILES, openFont, undrawnCharacters } from "../src/fonts.ts";
 
 const TW_KAI = "../bei-shan-lin-shui/packages/grilles/fonts/TW-Kai-98_1.ttf";
-const GEIST = "node_modules/geist/dist/fonts/geist-sans/Geist-Regular.ttf";
 const GEIST_MONO = "node_modules/geist/dist/fonts/geist-mono/GeistMono-Regular.ttf";
 
 const range = (first: number, last: number) =>
@@ -25,5 +24,4 @@ async function subset(source: string, characters: string, target: string) {
 }
 
 await subset(TW_KAI, [...chineseCharacters()].join(""), FONT_FILES.twKai);
-await subset(GEIST, FRENCH, FONT_FILES.geist);
 await subset(GEIST_MONO, FRENCH, FONT_FILES.geistMono);

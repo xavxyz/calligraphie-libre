@@ -44,7 +44,8 @@ import { FIVE_STYLES, SIXTH_STYLE } from "../passages.ts";
     padding-top: 3cqw;
     border: dashed var(--rule);
     border-width: 1px 1px 1px 0;
-    font-size: var(--size-label);
+    /* « régulière » tient dans sa case, même sur un téléphone. */
+    font-size: min(var(--size-label), 3.1cqw);
   }
   li:first-child {
     border-left-width: 1px;

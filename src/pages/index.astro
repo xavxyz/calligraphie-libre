@@ -7,7 +7,7 @@ import LanguageSwitch from "../components/LanguageSwitch.astro";
 import Manifesto from "../components/Manifesto.astro";
 import Piece from "../components/Piece.astro";
 import Styles from "../components/Styles.astro";
-import geist from "../fonts/geist.woff2?url";
+import geistMono from "../fonts/geist-mono.woff2?url";
 import twKai from "../fonts/tw-kai.woff2?url";
 import { manifesto } from "../manifesto.ts";
 import { SITE_NAME } from "../site.ts";
@@ -31,7 +31,7 @@ const description = `${manifesto.title}. ${manifesto.frenchTitle}`;
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={twKai} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geistMono} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     {/* La pastille suit la lecture et s'arrête avec elle : la fin de la page reste nue. */}

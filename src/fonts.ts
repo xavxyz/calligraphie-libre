@@ -4,7 +4,6 @@ import * as fontkit from "fontkit";
 /** Les polices servies par le site, tirées par `pnpm fonts`. Relatives à la racine du projet. */
 export const FONT_FILES = {
   twKai: "src/fonts/tw-kai.woff2",
-  geist: "src/fonts/geist.woff2",
   geistMono: "src/fonts/geist-mono.woff2",
 };
 

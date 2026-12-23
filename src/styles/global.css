@@ -4,11 +4,6 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Geist";
-  src: url("../fonts/geist.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
   font-family: "Geist Mono";
   src: url("../fonts/geist-mono.woff2") format("woff2");
   font-display: swap;
@@ -23,7 +18,7 @@
   --vermilion: #d14d48;
 
   --size-label: 0.8125rem;
-  --size-french: clamp(1.125rem, 1.4vw, 1.25rem);
+  --size-french: clamp(1rem, 1.25vw, 1.125rem);
   --size-chinese: clamp(1.5rem, 1.95vw, 1.75rem);
 
   --edge: clamp(1.25rem, 3vw, 3rem);
@@ -45,10 +40,11 @@
 body {
   color: var(--ink);
   font:
-    400 var(--size-french) / 1.6 "Geist",
+    400 var(--size-french) / 1.6 "Geist Mono",
     "TW-Kai",
-    system-ui,
-    sans-serif;
+    monospace;
+  /* Le texte se montre signe par signe, sans ligature de code. */
+  font-variant-ligatures: none;
 }
 
 body,
@@ -91,7 +87,6 @@ a {
 
 /* Le texte de l'interface, distinct de celui du manifeste. */
 .label {
-  font-family: "Geist Mono", "TW-Kai", monospace;
   font-size: var(--size-label);
   line-height: 1.5;
 }

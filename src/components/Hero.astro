@@ -9,7 +9,7 @@ import Phrases from "./Phrases.astro";
  * placé d'après le dessin de son glyphe, et non d'après son carré, dont le blanc varie.
  */
 const twKai = openFont(FONT_FILES.twKai);
-const geist = openFont(FONT_FILES.geist);
+const geistMono = openFont(FONT_FILES.geistMono);
 
 /** L'écart d'encre entre deux caractères, en em. */
 const GAP = 0.23;
@@ -27,10 +27,10 @@ const characters = [...SITE_NAME.zh].map((character, index) => {
 });
 const chineseWidth = characters.reduce((sum, { ink }) => sum + ink, GAP * (characters.length - 1));
 
-const frenchRun = geist.layout(SITE_NAME.fr);
-const frenchBefore = em(geist, frenchRun.bbox.minX);
+const frenchRun = geistMono.layout(SITE_NAME.fr);
+const frenchBefore = em(geistMono, frenchRun.bbox.minX);
 const frenchWidth =
-  em(geist, frenchRun.bbox.maxX - frenchRun.bbox.minX) + TRACKING * (SITE_NAME.fr.length - 1);
+  em(geistMono, frenchRun.bbox.maxX - frenchRun.bbox.minX) + TRACKING * (SITE_NAME.fr.length - 1);
 ---
 
 <header class="hero">
