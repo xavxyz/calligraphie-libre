@@ -1,5 +1,9 @@
-import { manifesto, type Paragraph } from "./manifesto.ts";
+import { manifesto } from "./manifesto.ts";
 import { CREDIT, LANGUAGE_MODES, SITE_NAME } from "./site.ts";
+import { writings } from "./writings.ts";
+
+/** TW-Kai ne dessine pas cette variante de 勢 : sur la planche, la police du système s'en charge. */
+export const SYSTEM_DRAWN = "𫝑";
 
 /** Les caractères que TW-Kai doit dessiner : tout ce que le site déclare en chinois. */
 export function chineseCharacters(): Set<string> {
@@ -9,22 +13,7 @@ export function chineseCharacters(): Set<string> {
     ...paragraphs.map((paragraph) => paragraph.zh),
     ...LANGUAGE_MODES.flatMap((mode) => mode.label.match(/\p{Script=Han}/gu) ?? []),
     ...[SITE_NAME.zh, CREDIT.zh],
+    ...writings.map(({ character }) => character).filter((character) => character !== SYSTEM_DRAWN),
   ];
   return new Set(texts.join("").replace(/\s/g, ""));
-}
-
-export type IndexedCharacter = { character: string; occurrences: number; paragraphs: number[] };
-
-/** Chaque caractère chinois des paragraphes, une fois, dans l'ordre de sa première apparition. */
-export function indexCharacters(paragraphs: Paragraph[]): IndexedCharacter[] {
-  const index = new Map<string, IndexedCharacter>();
-  for (const { number, zh } of paragraphs) {
-    for (const character of zh.match(/\p{Script=Han}/gu) ?? []) {
-      const entry = index.get(character) ?? { character, occurrences: 0, paragraphs: [] };
-      entry.occurrences += 1;
-      if (!entry.paragraphs.includes(number)) entry.paragraphs.push(number);
-      index.set(character, entry);
-    }
-  }
-  return [...index.values()];
 }

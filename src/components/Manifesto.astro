@@ -2,47 +2,53 @@
 import { manifesto } from "../manifesto.ts";
 import { STRESSES } from "../passages.ts";
 import Emphasis from "./Emphasis.astro";
-import Phrases from "./Phrases.astro";
+import Images from "./Images.astro";
 import Plates from "./Plates.astro";
 
-/** Le paragraphe d'une phrase, montré en grand. */
-const LARGE = 7;
-/** Le dernier paragraphe quitte la ligne : il se lit en planches. */
-const PLATED = 9;
+/** Ces paragraphes quittent la ligne : une image et mille, puis le dernier en quatre planches. */
+const PLATED = new Map([
+  [7, Images],
+  [9, Plates],
+]);
 const stressed = new Set(STRESSES.map(({ paragraph }) => paragraph));
 ---
 
 <section class="section" aria-label="Le manifeste">
   <ol id="manifeste">
-    {manifesto.paragraphs.map(({ number, zh, fr }) => (
-      <li
-        id={`p${number}`}
-        class:list={{ plated: number === PLATED }}
-        data-appear={number === PLATED ? undefined : true}
-      >
-        <span class="number label" aria-hidden="true">
-          {number}
-        </span>
-        {number === PLATED ? (
-          <Plates />
-        ) : (
-          <div class:list={["facing", { large: number === LARGE }]}>
-            <p lang="zh-Hans" data-text="zh">
-              {number === LARGE ? (
-                <Phrases text={zh} />
-              ) : stressed.has(number) ? (
-                <Emphasis text={zh} paragraph={number} language="zh" />
-              ) : (
-                zh
-              )}
-            </p>
-            <p lang="fr" data-text="fr">
-              {stressed.has(number) ? <Emphasis text={fr} paragraph={number} language="fr" /> : fr}
-            </p>
-          </div>
-        )}
-      </li>
-    ))}
+    {manifesto.paragraphs.map(({ number, zh, fr }) => {
+      const Plated = PLATED.get(number);
+      return (
+        <li
+          id={`p${number}`}
+          class:list={{ plated: Plated }}
+          data-appear={Plated ? undefined : true}
+        >
+          <span class="number label" aria-hidden="true">
+            {number}
+          </span>
+          {Plated ? (
+            <Plated />
+          ) : (
+            <div class="facing">
+              <p lang="zh-Hans" data-text="zh">
+                {stressed.has(number) ? (
+                  <Emphasis text={zh} paragraph={number} language="zh" />
+                ) : (
+                  zh
+                )}
+              </p>
+              <p lang="fr" data-text="fr">
+                {stressed.has(number) ? (
+                  <Emphasis text={fr} paragraph={number} language="fr" />
+                ) : (
+                  fr
+                )}
+              </p>
+            </div>
+          )}
+        </li>
+      );
+    })}
   </ol>
 </section>
 
@@ -79,19 +85,6 @@ const stressed = new Set(STRESSES.map(({ paragraph }) => paragraph));
   :where(.facing) p + p {
     margin-top: 1.5rem;
   }
-  .large p {
-    /* Sur un écran étroit, son premier membre de phrase tient en une ligne. */
-    font-size: min(100cqi / 11.1 / var(--text-scale), 3rem);
-    line-height: 1.4;
-  }
-  .large p:lang(fr) {
-    line-height: 1.12;
-    letter-spacing: -0.04em;
-  }
-  /* Une seule langue : la grande phrase se centre, les paragraphes gardent leur marge. */
-  :root:not(:has(#language-both:checked)) .large p {
-    text-align: center;
-  }
   .plated {
     margin-top: clamp(3rem, 6vw, 6rem);
   }
@@ -99,13 +92,6 @@ const stressed = new Set(STRESSES.map(({ paragraph }) => paragraph));
   @media (min-width: 48rem) {
     .facing p + p {
       margin-top: 0;
-    }
-    .large p {
-      font-size: min((100cqi - var(--gutter)) / 2 / 13.2 / var(--text-scale), 3rem);
-    }
-    .large p:lang(fr) {
-      font-size: min((100cqi - var(--gutter)) / 2 / 16 / var(--text-scale), 2.25rem);
-      text-wrap: balance;
     }
     /* Une seule langue : la même colonne, au centre. Sa largeur ne change pas, donc ses lignes
        non plus : le texte glisse sans se recomposer. */

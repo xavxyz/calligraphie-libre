@@ -1,0 +1,26 @@
+---
+import { models } from "../writings.ts";
+
+/** Le modèle unique : la régulière, dans son carreau. */
+type Props = { character: string };
+const { character } = Astro.props;
+---
+
+<svg class="model" viewBox="0 0 1000 1000" data-model={character} aria-hidden="true">
+  <path class="ruled" d="M0 0H1000V1000H0ZM500 0V1000M0 500H1000"></path>
+  <path d={models[character]}></path>
+</svg>
+
+<style>
+  .model {
+    display: block;
+    overflow: visible;
+    fill: currentColor;
+  }
+  .ruled {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+</style>

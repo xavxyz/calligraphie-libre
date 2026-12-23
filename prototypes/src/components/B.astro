@@ -1,0 +1,63 @@
+---
+import { CARRIERS, CLASSICAL, FREE, freeOf } from "../../../src/writings.ts";
+import Clause from "./Clause.astro";
+import Model from "../../../src/components/Model.astro";
+import Written from "../../../src/components/Written.astro";
+
+/** B. Un seul caractère : son modèle, puis ses écritures réelles, qui descendent l'axe. */
+type Props = { carrier: keyof typeof CARRIERS };
+const { carrier } = Astro.props;
+const character = CARRIERS[carrier];
+---
+
+<div class="b">
+  <Clause {...CLASSICAL} />
+  <Model character={character} />
+  <Clause {...FREE} />
+  <div class="descent" aria-hidden="true">
+    {freeOf(character).map((writing) => (
+      <Written writing={writing} set={carrier} />
+    ))}
+  </div>
+</div>
+
+<style>
+  .b {
+    --size: clamp(7.5rem, 13vw, 18rem);
+    display: grid;
+    justify-items: center;
+    gap: clamp(2rem, 3.5vw, 5rem);
+  }
+  .b :global(.model) {
+    width: var(--size);
+  }
+  .descent {
+    display: grid;
+    justify-items: center;
+    gap: calc(0.22 * var(--size));
+  }
+  /* Toutes de la même hauteur : la taille ne dit rien, seule la forme change. */
+  .descent :global(.written) {
+    height: var(--size);
+    width: calc(var(--size) * var(--ratio));
+  }
+
+  /* L'effet : chaque écriture sort de la précédente en descendant l'axe. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .descent :global(.written) {
+        animation-name: descend;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 130%;
+      }
+    }
+  }
+  @keyframes descend {
+    from {
+      translate: 0 -60%;
+      opacity: 0;
+    }
+  }
+</style>

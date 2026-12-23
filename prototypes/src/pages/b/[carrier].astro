@@ -1,0 +1,16 @@
+---
+import B from "../../components/B.astro";
+import Page from "../../components/Page.astro";
+import { CARRIERS } from "../../../../src/writings.ts";
+
+export const getStaticPaths = () =>
+  (Object.keys(CARRIERS) as (keyof typeof CARRIERS)[]).map((carrier) => ({
+    params: { carrier },
+    props: { carrier },
+  }));
+const { carrier } = Astro.props;
+---
+
+<Page name={`B ${CARRIERS[carrier]}`}>
+  <B carrier={carrier} />
+</Page>

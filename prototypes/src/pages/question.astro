@@ -1,0 +1,47 @@
+---
+import "../../../src/styles/global.css";
+import Model from "../../../src/components/Model.astro";
+import Written from "../../../src/components/Written.astro";
+import { freeOf } from "../../../src/writings.ts";
+
+/** L'image à montrer : ni phrase, ni titre, ni nom, pour ne rien souffler. */
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image à montrer</title>
+  </head>
+  <body>
+    <Model character="龍" />
+    <div>
+      {freeOf("龍")
+        .slice(0, 6)
+        .map((writing) => (
+          <Written writing={writing} set="long" />
+        ))}
+    </div>
+  </body>
+</html>
+
+<style>
+  body,
+  div {
+    display: grid;
+    justify-items: center;
+    gap: 2.5rem;
+  }
+  body {
+    gap: 7rem;
+    padding: 4rem;
+  }
+  body :global(.model) {
+    width: 11rem;
+  }
+  div :global(.written) {
+    height: 11rem;
+    width: calc(11rem * var(--ratio));
+  }
+</style>

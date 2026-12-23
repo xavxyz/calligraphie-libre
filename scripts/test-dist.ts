@@ -1,8 +1,10 @@
 /** Après le build : la page porte les 18 paragraphes au caractère près, et ses polices la dessinent. */
 import { readFileSync } from "node:fs";
 import { load } from "cheerio";
+import { SYSTEM_DRAWN } from "../src/characters.ts";
 import { FONT_FILES, openFont, undrawnCharacters } from "../src/fonts.ts";
 import { manifesto } from "../src/manifesto.ts";
+import { PHRASE, free, sameSource, writings } from "../src/writings.ts";
 
 const PAGE = "dist/index.html";
 const page = load(readFileSync(PAGE, "utf8"));
@@ -35,6 +37,49 @@ for (const language of ["zh", "fr"] as const) {
   }
 }
 
+/* Côté classique, une seule forme par caractère ; côté libre, aucune écriture deux fois sur la page. */
+const image = page("#p7");
+const models = image.find("[data-model]").toArray();
+if (models.map((model) => page(model).attr("data-model")).join("") !== PHRASE.join("")) {
+  problems.push(
+    `${models.length} formes classiques au lieu d'une par caractère de ${PHRASE.join("")}.`,
+  );
+}
+const drawn = load(readFileSync("dist/ecritures.svg", "utf8"), { xml: true });
+const paths = new Map(
+  drawn("symbol")
+    .toArray()
+    .map((symbol) => [drawn(symbol).attr("id"), drawn(symbol).find("path").attr("d")]),
+);
+const written = page("[data-writing]")
+  .toArray()
+  .map((element) => page(element).attr("data-writing")!);
+if (
+  new Set(written.map((id) => paths.get(id))).size !== written.length ||
+  !written.every((id) => paths.has(id))
+) {
+  problems.push("Une écriture manque, ou paraît deux fois.");
+}
+const sources = written.map((id) => free.find((writing) => writing.id === id));
+sources.forEach((a, index) => {
+  if (!a) return problems.push(`${written[index]} n'est pas une forme libre relevée.`);
+  for (const b of sources.slice(0, index)) {
+    if (b && sameSource(a, b)) problems.push(`${a.id} et ${b.id} : la même écriture.`);
+  }
+  return undefined;
+});
+for (const row of image.find(".phrases .row").toArray()) {
+  const read = page(row)
+    .find("[data-writing]")
+    .toArray()
+    .map((element) => free.find(({ id }) => id === page(element).attr("data-writing"))?.character);
+  if (read.join("") !== PHRASE.join("")) problems.push(`Une ligne se lit ${read.join("")}.`);
+}
+for (const place of ["#p7", "#ecritures"]) {
+  if (!page(`${place} .credit`).text().includes("戈"))
+    problems.push(`${place} : écritures sans crédit.`);
+}
+
 page("script, style").remove();
 /* L'emoji du sélecteur est dessiné par le système, pas par une police du site. */
 const text = page("body")
@@ -43,10 +88,41 @@ const text = page("body")
 const undrawn = undrawnCharacters(text, Object.values(FONT_FILES).map(openFont));
 if (undrawn.length > 0) problems.push(`Aucune police servie ne dessine : ${undrawn.join(" ")}`);
 
+/* La planche montre chaque écriture relevée, une fois, avec sa pièce. */
+const board = load(readFileSync("dist/planche/index.html", "utf8"));
+const boardImage = load(readFileSync("dist/planche.svg", "utf8"), { xml: true });
+const boardPaths = new Set(
+  boardImage("symbol path")
+    .toArray()
+    .map((path) => boardImage(path).attr("d")),
+);
+const boardIds = board("[data-writing]")
+  .toArray()
+  .map((element) => board(element).attr("data-writing"));
+if (boardIds.length !== writings.length || new Set(boardIds).size !== writings.length) {
+  problems.push(`Planche : ${boardIds.length} écritures montrées sur ${writings.length}.`);
+}
+if (boardPaths.size !== writings.length) problems.push("Planche : une écriture manque ou revient.");
+if (
+  board("figcaption")
+    .toArray()
+    .some((caption) => board(caption).text().trim() === "")
+) {
+  problems.push("Planche : une écriture sans sa pièce.");
+}
+board("script, style").remove();
+const undrawnOnBoard = undrawnCharacters(
+  board("body").text().replaceAll(SYSTEM_DRAWN, ""),
+  Object.values(FONT_FILES).map(openFont),
+);
+if (undrawnOnBoard.length > 0) {
+  problems.push(`Planche : aucune police servie ne dessine ${undrawnOnBoard.join(" ")}`);
+}
+
 if (problems.length > 0) {
   console.error(`${PAGE}\n${problems.join("\n")}`);
   process.exit(1);
 }
 console.log(
-  `${PAGE} : ${shown.zh.length} paragraphes chinois et ${shown.fr.length} français au caractère près, tous les caractères dessinés.`,
+  `${PAGE} : ${shown.zh.length} paragraphes chinois et ${shown.fr.length} français au caractère près, tous les caractères dessinés ; ${models.length} formes classiques, ${written.length} écritures libres sans doublon.`,
 );

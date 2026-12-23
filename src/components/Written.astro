@@ -1,0 +1,24 @@
+---
+import type { Writing } from "../writings.ts";
+
+/** Une écriture, telle que relevée : ni redressée, ni déformée. `set` est son image. */
+type Props = { writing: Writing; set: string };
+const { writing, set } = Astro.props;
+const { id, width, height } = writing;
+---
+
+<svg
+  class="written"
+  viewBox={`0 0 ${width} ${height}`}
+  style={`--ratio: ${width / height}`}
+  data-writing={id}
+>
+  <use href={`/${set}.svg#${id}`}></use>
+</svg>
+
+<style>
+  .written {
+    display: block;
+    fill: currentColor;
+  }
+</style>

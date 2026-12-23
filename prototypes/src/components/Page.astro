@@ -1,0 +1,79 @@
+---
+import "../../../src/styles/global.css";
+import Colophon from "../../../src/components/Colophon.astro";
+import Emphasis from "../../../src/components/Emphasis.astro";
+import LanguageSwitch from "../../../src/components/LanguageSwitch.astro";
+import Plates from "../../../src/components/Plates.astro";
+import { manifesto } from "../../../src/manifesto.ts";
+
+/** Le prototype à sa place : entre les paragraphes 6 et 8, avant les quatre planches du 9. */
+type Props = { name: string; credited?: boolean };
+const { name, credited = true } = Astro.props;
+const [sixth, eighth] = [6, 8].map((number) => manifesto.paragraphs[number - 1]!);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{`Prototype ${name} · paragraphe 7`}</title>
+  </head>
+  <body>
+    <LanguageSwitch />
+    <main>
+      <ol id="manifeste">
+        {[sixth!, eighth!].map(({ number, zh, fr }, index) => (
+          <Fragment>
+            {index === 1 && (
+              <li id="p7">
+                <slot />
+                {credited && (
+                  <p class="label credit" data-credit>
+                    Écritures : <span lang="zh-Hans">戈</span>
+                  </p>
+                )}
+              </li>
+            )}
+            <li class="facing" id={`p${number}`}>
+              <p lang="zh-Hans" data-text="zh">
+                <Emphasis text={zh} paragraph={number} language="zh" />
+              </p>
+              <p lang="fr" data-text="fr">
+                <Emphasis text={fr} paragraph={number} language="fr" />
+              </p>
+            </li>
+          </Fragment>
+        ))}
+        <li id="p9">
+          <Plates />
+        </li>
+      </ol>
+      <Colophon />
+    </main>
+  </body>
+</html>
+
+<style>
+  ol {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 100%;
+    gap: clamp(6rem, 12vw, 14rem);
+    margin: 4rem var(--edge) 0;
+  }
+  .facing p:lang(zh) {
+    font-size: var(--size-chinese);
+    line-height: calc(1.5 * 1.6 * var(--size-french));
+  }
+  .credit {
+    margin-top: 3rem;
+    color: var(--quiet);
+    text-align: center;
+  }
+  /* Le champ de C sort de la colonne sans faire défiler la page de côté. */
+  main {
+    overflow-x: clip;
+  }
+</style>
