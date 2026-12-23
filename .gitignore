@@ -8,3 +8,4 @@ dist
 prototypes/captures/*
 !prototypes/captures/question.png
 !prototypes/captures/comparaison-1440.png
+.claude/worktrees/
