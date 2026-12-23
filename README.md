@@ -44,3 +44,7 @@ Dans `src/assets/styles`, chaque style écrit son propre nom. Les tracés vienne
 | `cao.svg` | cursive | Liu Jian Mao Cao (`google/fonts`, `ofl/liujianmaocao`) | OFL 1.1 |
 
 Dans la courante, 行 est vectorisé d'après l'estampage (想行識) ; 書 est redessiné trait par trait sur celui de 中書侍郎. Seule la cursive est en simplifié (草书).
+
+## 又 et 手
+
+`src/assets/you-shou.svg`, au-dessus de l'aiguille, réunit 又 et 手 en un seul caractère. Les tracés viennent de TW-Kai (OFL 1.1), là où chacun est déjà un composant : 又 en haut de 圣, 手 en bas de 擊. La pointe du crochet de 手 est au milieu de l'image, dans l'axe de l'aiguille.

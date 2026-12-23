@@ -1,9 +1,11 @@
 ---
+import YouShou from "../assets/you-shou.svg";
 import { EPIGRAPH } from "../passages.ts";
 import { RUNNING_SCRIPT_URL, SIBLING_SITE_URL } from "../site.ts";
 ---
 
 <footer>
+  <YouShou class="hands" role="img" aria-label="又 et 手 en un seul caractère" data-appear />
   <p class="epigraph" lang="zh-Hant">
     {EPIGRAPH.traditional}
   </p>
@@ -26,10 +28,11 @@ import { RUNNING_SCRIPT_URL, SIBLING_SITE_URL } from "../site.ts";
 
 <style>
   footer {
+    --character: clamp(3rem, 9svh, 6rem);
     position: relative;
     display: grid;
     justify-items: center;
-    margin-top: calc(var(--between) + 20vh);
+    margin-top: calc(var(--between) + 20vh + var(--character));
     padding: 0 var(--edge) 2rem;
     color: var(--paper);
     background: var(--ink);
@@ -47,9 +50,19 @@ import { RUNNING_SCRIPT_URL, SIBLING_SITE_URL } from "../site.ts";
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     mix-blend-mode: difference;
   }
+  /* 又 et 手 en un seul caractère : l'aiguille prolonge le crochet de 手, à l'écart où elle touche 針. */
+  .hands {
+    position: absolute;
+    bottom: calc(100% + 30vh + 0.5rem);
+    left: 50%;
+    width: auto;
+    height: var(--character);
+    color: var(--ink);
+    translate: -50%;
+  }
   .epigraph {
     margin-top: calc(40vh + 0.5rem);
-    font-size: clamp(3rem, 9svh, 6rem);
+    font-size: var(--character);
     line-height: 1;
     writing-mode: vertical-rl;
   }
