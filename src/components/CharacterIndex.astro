@@ -171,9 +171,6 @@ const count = ({ occurrences, paragraphs }: IndexedCharacter) =>
       serif;
     cursor: pointer;
   }
-  button:hover {
-    background: #ececec;
-  }
   button[aria-selected="true"] {
     color: var(--paper);
     background: var(--ink);
@@ -189,11 +186,17 @@ const count = ({ occurrences, paragraphs }: IndexedCharacter) =>
       padding-block: 6rem 0;
     }
     .specimen {
-      font-size: min((100cqi - var(--gutter)) / 2, 75svh);
+      font-size: min((100cqi - var(--gutter)) / 2, 80svh);
     }
     .table {
-      grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
-      padding-top: 6rem;
+      grid-template-columns: repeat(auto-fill, minmax(2.5rem, 1fr));
+      margin-top: 6rem;
+    }
+  }
+  /* Quinze colonnes, quinze lignes : la table a la taille du caractère qu'elle montre. */
+  @media (min-width: 80rem) {
+    .table {
+      grid-template-columns: repeat(15, 1fr);
     }
   }
 </style>

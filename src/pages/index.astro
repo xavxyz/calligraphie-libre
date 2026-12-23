@@ -34,14 +34,17 @@ const description = `${manifesto.title}. ${manifesto.frenchTitle}`;
     <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <LanguageSwitch />
-    <main>
-      <Hero />
-      <Styles />
-      <Manifesto />
-      <CharacterIndex />
-      <Piece />
-    </main>
+    {/* La pastille suit la lecture et s'arrête avec elle : la fin de la page reste nue. */}
+    <div>
+      <LanguageSwitch />
+      <main>
+        <Hero />
+        <Styles />
+        <Manifesto />
+        <CharacterIndex />
+        <Piece />
+      </main>
+    </div>
     <Ending />
   </body>
 </html>

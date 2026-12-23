@@ -4,6 +4,7 @@ import scan from "../assets/long-teng-hu-yue.jpg";
 import { SAMPLE_PIECE } from "../site.ts";
 
 const { title, calligrapher, freeStyleCharacters, url } = SAMPLE_PIECE;
+const [firstFree, secondFree] = freeStyleCharacters;
 ---
 
 <section class="section" aria-label={title}>
@@ -27,9 +28,9 @@ const { title, calligrapher, freeStyleCharacters, url } = SAMPLE_PIECE;
       <figcaption class="label">
         Style libre
         <br />
-        <span lang="zh-Hant">{title}</span>, de {calligrapher}. Seuls{" "}
-        {freeStyleCharacters.join(" et ")} sont relevés en style libre.{" "}
-        <a href={url}>Voir la pièce</a>
+        <span lang="zh-Hant">{title}</span>, de <span lang="zh-Hant">{calligrapher}</span>. Seuls{" "}
+        <span lang="zh-Hant">{firstFree}</span> et <span lang="zh-Hant">{secondFree}</span> sont
+        relevés en style libre. <a href={url}>Voir la pièce</a>
       </figcaption>
     </figure>
   </div>
@@ -41,7 +42,7 @@ const { title, calligrapher, freeStyleCharacters, url } = SAMPLE_PIECE;
     display: grid;
     grid-template-columns: 1fr 2.908fr;
     gap: clamp(0.5rem, 3vw, 3rem);
-    max-width: max(20rem, 92svh);
+    max-width: max(20rem, 84svh);
     margin-inline: auto;
   }
   .regular p {
@@ -70,5 +71,8 @@ const { title, calligrapher, freeStyleCharacters, url } = SAMPLE_PIECE;
   }
   figcaption {
     margin-top: 1rem;
+  }
+  a {
+    white-space: nowrap;
   }
 </style>

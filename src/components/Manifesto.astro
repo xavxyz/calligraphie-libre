@@ -31,7 +31,9 @@ const LARGE = [7, 9];
     <br />
     {manifesto.date}
   </p>
-  <p class="label">Traduction de {manifesto.translator}</p>
+  <p class="label">
+    Traduction de <span lang="zh-Hans">{manifesto.translator}</span>
+  </p>
 </section>
 
 <style>
@@ -42,7 +44,7 @@ const LARGE = [7, 9];
     display: grid;
     gap: clamp(4rem, 7vw, 7rem);
   }
-  p {
+  p:lang(fr) {
     text-wrap: pretty;
   }
   /* Le numéro pend dans la marge, sur la première ligne. */
@@ -50,6 +52,8 @@ const LARGE = [7, 9];
     display: grid;
     grid-template-columns: 0 1fr;
     align-items: first baseline;
+    /* Un lien vers un paragraphe l'ouvre sous la pastille. */
+    scroll-margin-top: 6rem;
   }
   .number {
     width: var(--edge);
@@ -73,7 +77,6 @@ const LARGE = [7, 9];
   .large p:lang(fr) {
     line-height: 1.12;
     letter-spacing: -0.04em;
-    text-wrap: balance;
   }
   .signature {
     margin-top: 5rem;
@@ -89,11 +92,12 @@ const LARGE = [7, 9];
     /* Le septième paragraphe tient en une ligne, d'une marge à l'autre. */
     .large p {
       font-size: calc(100cqi / 24);
+      text-wrap: balance;
     }
-    /* Une seule langue : une colonne, sur la même marge que le reste. */
+    /* Une seule langue : une colonne de 25 caractères chinois, sur la même marge que le reste. */
     :root:not(:has(#language-both:checked)) .facing {
       display: block;
-      max-width: 42rem;
+      max-width: 43.75rem;
     }
   }
 </style>

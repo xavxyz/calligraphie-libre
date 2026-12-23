@@ -107,7 +107,8 @@ import { FIVE_STYLES, SIXTH_STYLE } from "../passages.ts";
     }
     .french {
       top: auto;
-      bottom: 3.15cqw;
+      /* Sur la ligne des cinq autres noms, que space-evenly place dans leur case. */
+      bottom: calc((var(--height) - 2 * var(--chinese) - 1.6em) / 3);
       left: 20.4cqw;
     }
   }

@@ -31,13 +31,13 @@ import { LANGUAGE_MODES } from "../site.ts";
 
 <script>
   const languageSwitch = document.querySelector("#language-switch")!;
-  const landmarks = [...document.querySelectorAll("main > *, #manifeste li")];
+  const landmarks = [...document.querySelectorAll("main > header, main > section, #manifeste li")];
   let kept: { element: Element; top: number } | undefined;
 
   /** Retient le passage en cours de lecture, avant que le choix ne change la page. */
   function keepPlace() {
     const element = landmarks.findLast(
-      (landmark) => landmark.getBoundingClientRect().top < innerHeight / 2,
+      (landmark) => landmark.getBoundingClientRect().top < innerHeight / 4,
     );
     kept = element && { element, top: element.getBoundingClientRect().top };
   }
@@ -59,18 +59,16 @@ import { LANGUAGE_MODES } from "../site.ts";
 
 <style>
   .switch {
-    position: fixed;
+    position: sticky;
     z-index: 2;
     top: 1.25rem;
-    left: 50%;
-    translate: -50% 0;
     display: flex;
+    width: fit-content;
+    margin: 1.25rem auto 0;
     padding: 0.25rem;
+    border: 1px solid var(--rule);
     border-radius: 99px;
-    background: #fff;
-    box-shadow:
-      0 0 0 1px rgb(0 0 0 / 6%),
-      0 2px 6px rgb(0 0 0 / 6%);
+    background: var(--paper);
   }
   legend {
     position: absolute;
@@ -94,6 +92,13 @@ import { LANGUAGE_MODES } from "../site.ts";
   input {
     position: absolute;
     opacity: 0;
+  }
+  /* Sur deux colonnes, la pastille tient dans la gouttière et ne couvre pas le texte. */
+  @media (min-width: 48rem) {
+    label {
+      min-width: 2.375rem;
+      font-size: 1rem;
+    }
   }
   label:has(:checked) {
     color: var(--paper);
