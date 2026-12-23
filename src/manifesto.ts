@@ -5,6 +5,17 @@ import { z } from "zod";
 /** Le texte du manifeste, copié tel quel du dépôt 背山臨水. Relatif à la racine du projet. */
 export const MANIFESTO_FILE = "content/manifeste.yaml";
 
+/** Ce que la relecture change à la traduction de 山山. Le fichier, lui, reste l'original. */
+const REVISIONS = [{ paragraph: 1, from: "Celle du sceau,", to: "Celle du sceau (sigillaire)," }];
+
+function revise(number: number, fr: string): string {
+  return REVISIONS.filter(({ paragraph }) => paragraph === number).reduce((text, { from, to }) => {
+    if (!text.includes(from))
+      throw new Error(`« ${from} » ne se lit plus au paragraphe ${number}.`);
+    return text.replace(from, to);
+  }, fr);
+}
+
 const text = z.string().min(1);
 
 const manifestoSchema = z
@@ -22,7 +33,11 @@ const manifestoSchema = z
   .transform(({ french_title, source: _source, paragraphs, ...rest }) => ({
     ...rest,
     frenchTitle: french_title,
-    paragraphs: paragraphs.map((paragraph, index) => ({ number: index + 1, ...paragraph })),
+    paragraphs: paragraphs.map(({ zh, fr }, index) => ({
+      number: index + 1,
+      zh,
+      fr: revise(index + 1, fr),
+    })),
   }));
 
 export type Manifesto = z.infer<typeof manifestoSchema>;

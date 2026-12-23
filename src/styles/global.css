@@ -14,7 +14,6 @@
   --ink: #171717;
   --quiet: #6e6e6e;
   --rule: #c9c9c9;
-  /* Le rouge du 〇 au bas du scan de 龍騰虎躍. */
   --vermilion: #d14d48;
 
   --size-label: 0.8125rem;
@@ -95,7 +94,7 @@ a {
   margin: var(--between) var(--edge) 0;
 }
 
-/* Le chinois à gauche, le français à droite. */
+/* Le français à gauche, le chinois à droite. */
 @media (min-width: 48rem) {
   .facing {
     display: grid;

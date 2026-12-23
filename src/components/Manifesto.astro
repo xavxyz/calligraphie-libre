@@ -1,9 +1,10 @@
 ---
 import { manifesto } from "../manifesto.ts";
-import { FRENCH_SIGNATURE } from "../site.ts";
+import { FRENCH_SIGNATURE, REVISER } from "../site.ts";
 import Phrases from "./Phrases.astro";
+import Shanshan from "./Shanshan.astro";
 
-/** Les deux paragraphes d'une phrase, montrés en grand, sur toute la largeur. */
+/** Les deux paragraphes d'une phrase, montrés en grand. */
 const LARGE = [7, 9];
 ---
 
@@ -14,25 +15,18 @@ const LARGE = [7, 9];
         <span class="number label" aria-hidden="true">
           {number}
         </span>
-        <div class={LARGE.includes(number) ? "large" : "facing"}>
-          <p lang="zh-Hans" data-text="zh">
-            {LARGE.includes(number) ? <Phrases text={zh} /> : zh}
-          </p>
+        <div class:list={["facing", { large: LARGE.includes(number) }]}>
           <p lang="fr" data-text="fr">
             {fr}
+          </p>
+          <p lang="zh-Hans" data-text="zh">
+            {LARGE.includes(number) ? <Phrases text={zh} /> : zh}
           </p>
         </div>
       </li>
     ))}
   </ol>
   <div class="signature facing">
-    <p lang="zh-Hans" data-text="zh">
-      {manifesto.author}
-      <br />
-      {manifesto.place}
-      <br />
-      {manifesto.date}
-    </p>
     <p lang="fr" data-text="fr">
       {FRENCH_SIGNATURE.author}
       <br />
@@ -40,9 +34,20 @@ const LARGE = [7, 9];
       <br />
       {FRENCH_SIGNATURE.date}
     </p>
+    <p lang="zh-Hans" data-text="zh">
+      <Shanshan text={manifesto.author} />
+      <br />
+      {manifesto.place}
+      <br />
+      {manifesto.date}
+    </p>
   </div>
   <p class="label">
-    Traduction de <span lang="zh-Hans">{manifesto.translator}</span>
+    Traduction de{" "}
+    <span lang="zh-Hans">
+      <Shanshan text={manifesto.translator} />
+    </span>
+    , revue par <span lang="zh-Hans">{REVISER}</span>
   </p>
 </section>
 
@@ -99,9 +104,11 @@ const LARGE = [7, 9];
     .facing p + p {
       margin-top: 0;
     }
-    /* Le septième paragraphe tient en une ligne, d'une marge à l'autre. */
     .large p {
-      font-size: calc(100cqi / 24);
+      font-size: min((100cqi - var(--gutter)) / 2 / 13.2, 3rem);
+    }
+    .large p:lang(fr) {
+      font-size: min((100cqi - var(--gutter)) / 2 / 16, 2.25rem);
       text-wrap: balance;
     }
     /* Une seule langue : une colonne de 25 caractères chinois, sur la même marge que le reste. */

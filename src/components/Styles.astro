@@ -1,14 +1,21 @@
 ---
+import Cao from "../assets/styles/cao.svg";
+import Li from "../assets/styles/li.svg";
+import Xing from "../assets/styles/xing.svg";
+import Zheng from "../assets/styles/zheng.svg";
+import Zhuan from "../assets/styles/zhuan.svg";
 import { FIVE_STYLES, SIXTH_STYLE } from "../passages.ts";
+
+/** Chaque style écrit son propre nom, dans l'ordre de FIVE_STYLES. */
+const WRITTEN = [Zhuan, Li, Zheng, Xing, Cao];
+const styles = FIVE_STYLES.map((style, index) => ({ ...style, Written: WRITTEN[index]! }));
 ---
 
 <section class="section" aria-label="Les cinq styles et le sixième">
   <ul>
-    {FIVE_STYLES.map(({ zh, fr }) => (
+    {styles.map(({ zh, fr, Written }) => (
       <li>
-        <span class="chinese" lang="zh-Hans">
-          {zh}
-        </span>
+        <Written class="written" role="img" aria-label={zh} lang="zh-Hans" />
         <span data-text="fr">{fr}</span>
       </li>
     ))}
@@ -27,7 +34,7 @@ import { FIVE_STYLES, SIXTH_STYLE } from "../passages.ts";
   /* En cqw : dans un texte vertical, cqi mesurerait la hauteur de la fenêtre. */
   section {
     --height: 40cqw;
-    --chinese: 10cqw;
+    --written: 25cqw;
     --sixth: 66cqw;
     container-type: inline-size;
   }
@@ -44,17 +51,16 @@ import { FIVE_STYLES, SIXTH_STYLE } from "../passages.ts";
     padding-top: 3cqw;
     border: dashed var(--rule);
     border-width: 1px 1px 1px 0;
-    /* « régulière » tient dans sa case, même sur un téléphone. */
+    /* « sigillaire » tient dans sa case, même sur un téléphone. */
     font-size: min(var(--size-label), 3.1cqw);
+    letter-spacing: -0.04em;
   }
   li:first-child {
     border-left-width: 1px;
   }
-  .chinese {
-    font-size: var(--chinese);
-    line-height: 1.1;
-    white-space: nowrap;
-    writing-mode: vertical-rl;
+  .written {
+    width: auto;
+    height: var(--written);
   }
   /* Le sixième ne tient pas dans une case : il perce le quadrillage. */
   .sixth {
@@ -72,7 +78,7 @@ import { FIVE_STYLES, SIXTH_STYLE } from "../passages.ts";
     font-size: var(--sixth);
     line-height: 1;
     letter-spacing: -0.09em;
-    writing-mode: horizontal-tb;
+    white-space: nowrap;
   }
   .french {
     position: absolute;
@@ -84,7 +90,7 @@ import { FIVE_STYLES, SIXTH_STYLE } from "../passages.ts";
   @media (min-width: 64rem) {
     section {
       --height: 19cqw;
-      --chinese: 4cqw;
+      --written: 11cqw;
       --sixth: 27.5cqw;
     }
     ul {
@@ -95,6 +101,7 @@ import { FIVE_STYLES, SIXTH_STYLE } from "../passages.ts";
       gap: 0;
       padding-top: 0;
       font-size: inherit;
+      letter-spacing: normal;
     }
     .sixth {
       grid-column: auto;
@@ -109,7 +116,7 @@ import { FIVE_STYLES, SIXTH_STYLE } from "../passages.ts";
     .french {
       top: auto;
       /* Sur la ligne des cinq autres noms, que space-evenly place dans leur case. */
-      bottom: calc((var(--height) - 2 * var(--chinese) - 1.6em) / 3);
+      bottom: calc((var(--height) - var(--written) - 1.6em) / 3);
       left: 20.4cqw;
     }
   }

@@ -1,5 +1,5 @@
 import { manifesto, type Paragraph } from "./manifesto.ts";
-import { LANGUAGE_MODES, SAMPLE_PIECE, SITE_NAME } from "./site.ts";
+import { LANGUAGE_MODES, REVISER, SITE_NAME } from "./site.ts";
 
 /** Les caractères que TW-Kai doit dessiner : tout ce que le site déclare en chinois. */
 export function chineseCharacters(): Set<string> {
@@ -8,7 +8,7 @@ export function chineseCharacters(): Set<string> {
     ...[title, author, place, date, translator, epigraph],
     ...paragraphs.map((paragraph) => paragraph.zh),
     ...LANGUAGE_MODES.map((mode) => mode.label),
-    ...[SITE_NAME.zh, SAMPLE_PIECE.title, SAMPLE_PIECE.calligrapher],
+    ...[SITE_NAME.zh, REVISER],
   ];
   return new Set(texts.join("").replace(/\s/g, ""));
 }

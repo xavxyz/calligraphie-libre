@@ -2,7 +2,7 @@ import { cite, manifesto } from "./manifesto.ts";
 
 /** 五体 : les cinq styles que le premier paragraphe énumère. */
 export const FIVE_STYLES = [
-  cite({ paragraph: 1, zh: "篆书", fr: "sceau" }),
+  cite({ paragraph: 1, zh: "篆书", fr: "sigillaire" }),
   cite({ paragraph: 1, zh: "隶书", fr: "scribes" }),
   cite({ paragraph: 1, zh: "正书", fr: "régulière" }),
   cite({ paragraph: 1, zh: "行书", fr: "courante" }),

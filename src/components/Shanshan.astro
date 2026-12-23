@@ -1,0 +1,29 @@
+---
+/** Un texte chinois où 山山 s'écrit comme il signe : le second 山 retourné. Le texte reste 山山. */
+type Props = { text: string };
+
+const [first, ...rest] = Astro.props.text.split("山山");
+---
+
+{first}
+{rest.map((after) => (
+  <Fragment>
+    <span class="signature">
+      山<span class="turned">山</span>
+    </span>
+    {after}
+  </Fragment>
+))}
+
+<style>
+  .signature {
+    white-space: nowrap;
+  }
+  /* Le demi-tour se fait autour du centre de l'encre, pour que les deux 山 restent alignés. */
+  .turned {
+    display: inline-block;
+    line-height: 1;
+    transform: rotate(180deg);
+    transform-origin: 50.1% 51.9%;
+  }
+</style>

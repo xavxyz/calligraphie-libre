@@ -17,12 +17,26 @@ Le site du manifeste de 山山 sur la calligraphie libre, en chinois et en fran�
 
 `content/manifeste.yaml` est la copie du fichier du même nom dans `bei-shan-lin-shui`, qui fait autorité ; seul le champ `source` diffère, sans chemin personnel. On ne le corrige pas ici, même une coquille : on corrige l'original, puis on le recopie. Quand les deux dépôts sont côte à côte, `pnpm check` échoue si le reste diffère. Netlify bâtit sans le dépôt voisin.
 
+La traduction montrée est celle de 山山, revue par 戈泽宇. Ce que la relecture change est dans `REVISIONS`, dans `src/manifesto.ts` ; le fichier garde la traduction d'origine.
+
+山山 signe avec le second 山 retourné : tout 山山 affiché passe par `src/components/Shanshan.astro`.
+
 Les mots que la page reprend du manifeste (noms des styles, épigraphe) sont dans `src/passages.ts`. Le build échoue si l'un d'eux ne se lit pas dans le paragraphe cité.
 
 ## Les polices
 
 Le chinois est en TW-Kai, réduite aux caractères du site. Un caractère chinois nouveau dans `src/site.ts` ou dans le manifeste demande de relancer `pnpm fonts`, avec `bei-shan-lin-shui` à côté. Le français est en Geist Mono. Les deux sont sous licence OFL 1.1, dont le texte est dans `public/licences`.
 
-## La pièce
+## Les cinq styles
 
-`src/assets/long-teng-hu-yue.jpg` est le scan de 龍騰虎躍, de 戈, copié de `bei-shan-lin-shui`. Il se montre entier.
+Dans `src/assets/styles`, chaque style écrit son propre nom. Les tracés viennent de ces sources, mis à l'échelle et posés l'un sous l'autre :
+
+| Fichier | Style | Source | Licence |
+| --- | --- | --- | --- |
+| `zhuan.svg` | sigillaire | Wikimedia Commons, `篆-seal.svg` et `書-seal.svg` | domaine public |
+| `li.svg` | scribes | Wikimedia Commons, `隸-clerical-han.svg` et `書-clerical-han.svg` | domaine public |
+| `zheng.svg` | régulière | TW-Kai | OFL 1.1 |
+| `xing.svg` | courante | National Palace Museum, Taipei, 宋拓聖教序 (故帖000014), par Wikimedia Commons : 行 page 71 du PDF, 書 page 81 | CC BY 4.0 |
+| `cao.svg` | cursive | Liu Jian Mao Cao (`google/fonts`, `ofl/liujianmaocao`) | OFL 1.1 |
+
+Dans la courante, 行 est vectorisé d'après l'estampage (想行識) ; 書 est redessiné trait par trait sur celui de 中書侍郎. Seule la cursive est en simplifié (草书).
