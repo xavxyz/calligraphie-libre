@@ -28,7 +28,10 @@
   --size-french: clamp(1rem, 1.25vw, 1.125rem);
   --size-chinese: clamp(1.5rem, 1.95vw, 1.75rem);
 
-  --edge: clamp(1.25rem, 3vw, 3rem);
+  /* La page tient dans une colonne centrée : sur un grand écran, ce sont ses bords qui s'élargissent. */
+  --column: 90rem;
+  --margin: clamp(1.25rem, 3vw, 3rem);
+  --edge: max(var(--margin), (100vw - var(--column)) / 2);
   --gutter: clamp(2rem, 9vw, 9rem);
   --between: clamp(8rem, 18vw, 16rem);
 

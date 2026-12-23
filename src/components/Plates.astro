@@ -30,6 +30,14 @@ const frenchLines = needle.fr.split(" ").reduce<string[]>((lines, word) => {
 }, []);
 const chineseSteps = dancer([...needle.zh], CHARACTER);
 const frenchSteps = dancer(frenchLines, LINE);
+
+/** La mer continue la même houle de chaque côté du texte, jusqu'aux bords du plus grand écran. */
+const WAVE = 600;
+const SWELLS = 6;
+const sea = (start: number) =>
+  `M${start} 100${"c200 40 400 40 600 0s400-40 600 0".repeat(2 * SWELLS + 1)}V221H${start}Z`;
+const chineseSea = sea(-2 * WAVE * SWELLS);
+const frenchSea = sea(-2 * WAVE * SWELLS - WAVE);
 ---
 
 <div class="plates">
@@ -87,7 +95,7 @@ const frenchSteps = dancer(frenchLines, LINE);
 
   <div class="water">
     <svg viewBox="0 0 600 220" lang="zh-Hans" data-text="zh">
-      <path class="sea" d="M0 100C200 140 400 140 600 100V221H0Z"></path>
+      <path class="sea" d={chineseSea}></path>
       <path id="trough" fill="none" d="M0 100C200 140 400 140 600 100"></path>
       <text dy="-9">
         <textPath href="#trough" startOffset="50%">
@@ -98,7 +106,7 @@ const frenchSteps = dancer(frenchLines, LINE);
       </text>
     </svg>
     <svg viewBox="0 0 600 220" lang="fr" data-text="fr">
-      <path class="sea" d="M0 100C200 60 400 60 600 100V221H0Z"></path>
+      <path class="sea" d={frenchSea}></path>
       <path id="crest" fill="none" d="M0 100C200 60 400 60 600 100"></path>
       <text dy="-2">
         <textPath href="#crest" startOffset="50%">
@@ -149,7 +157,7 @@ const frenchSteps = dancer(frenchLines, LINE);
   .needle::before {
     content: "";
     width: 4px;
-    height: 45svh;
+    height: min(45svh, 30rem);
     margin-top: -1rem;
     background: var(--ink);
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
@@ -213,12 +221,16 @@ const frenchSteps = dancer(frenchLines, LINE);
   .water {
     display: flex;
     isolation: isolate;
+    overflow: clip;
+    /* Le texte tient dans la colonne, la houle en sort. */
+    padding-inline: calc(var(--edge) - var(--margin));
     /* Un arrondi de pixel laisserait un filet clair dans la bande. */
     margin-top: -4px;
   }
   .water svg {
     flex: 1;
     min-width: 0;
+    overflow: visible;
   }
   .sea {
     fill: var(--paper);
