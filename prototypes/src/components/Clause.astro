@@ -1,0 +1,35 @@
+---
+/** Un membre de la phrase, en vrai texte, centré sur l'axe : le chinois, puis le français. */
+type Props = { zh: string; fr: string };
+const { zh, fr } = Astro.props;
+---
+
+<div class="clause">
+  <p lang="zh-Hans" data-text="zh">
+    {zh}
+  </p>
+  <p lang="fr" data-text="fr">
+    {fr}
+  </p>
+</div>
+
+<style>
+  .clause {
+    text-align: center;
+  }
+  p:lang(zh) {
+    font-size: clamp(1.5rem, 2.8vw, 4rem);
+    line-height: 1.4;
+  }
+  p:lang(fr) {
+    max-width: 32ch;
+    margin-inline: auto;
+    font-size: clamp(1.0625rem, 1.5vw, 2.125rem);
+    line-height: 1.35;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  p + p {
+    margin-top: 0.75rem;
+  }
+</style>

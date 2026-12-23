@@ -1,0 +1,147 @@
+---
+import { CLASSICAL, FREE, PHRASE, phraseRows } from "../writings.ts";
+import Model from "./Model.astro";
+import Written from "./Written.astro";
+
+/**
+ * Le paragraphe 7. Jusqu'à la virgule, tout est réglé au carreau : la phrase, puis 龍騰虎躍 en régulière.
+ * Ensuite le carreau disparaît, et les quatre mêmes caractères ne se répètent plus.
+ */
+---
+
+<div class="images">
+  <div class="ruled chinese" data-text="zh">
+    <p lang="zh-Hans">{CLASSICAL.zh}</p>
+  </div>
+  <div class="ruled french" data-text="fr">
+    <p lang="fr">{CLASSICAL.fr}</p>
+  </div>
+  <div class="row models" aria-hidden="true">
+    {PHRASE.map((character) => (
+      <Model character={character} />
+    ))}
+  </div>
+
+  <div class="free">
+    <p lang="zh-Hans" data-text="zh">
+      {FREE.zh}
+    </p>
+    <p lang="fr" data-text="fr">
+      {FREE.fr}
+    </p>
+  </div>
+  <div class="phrases" aria-hidden="true">
+    {phraseRows.map((row) => (
+      <div class="row">
+        {row.map((writing) => (
+          <Written writing={writing} set="ecritures" />
+        ))}
+      </div>
+    ))}
+  </div>
+  <p class="credit label">
+    Écritures : <span lang="zh-Hans">戈</span>
+  </p>
+</div>
+
+<style>
+  .images {
+    /* Une seule largeur pour tout : onze carreaux de chinois, vingt-sept de français, quatre caractères. */
+    --width: min(100cqi, max(44rem, 30vw));
+    display: grid;
+    justify-items: center;
+  }
+
+  /* Un signe par carreau, sans couper le texte : l'interlettrage complète la chasse. */
+  .ruled {
+    --cell: calc(var(--width) / var(--cells));
+    width: var(--width);
+    border: solid var(--rule);
+    border-width: 1px 1px 0;
+    overflow: clip;
+    background:
+      linear-gradient(to left, var(--rule) 1px, transparent 1px) 0 0 / var(--cell) var(--line),
+      linear-gradient(to top, var(--rule) 1px, transparent 1px) 0 0 / var(--cell) var(--line);
+  }
+  .ruled p {
+    /* La dernière lettre porte son interlettrage : il déborde sans renvoyer le mot à la ligne. */
+    margin-right: calc(-1 * var(--cell));
+    padding-left: calc(var(--space) / 2);
+    font-size: calc((var(--cell) - var(--space)) / var(--advance));
+    line-height: var(--line);
+    letter-spacing: var(--space);
+  }
+  .chinese {
+    --cells: 11;
+    --advance: 1;
+    --line: var(--cell);
+    --space: calc(0.2 * var(--cell));
+  }
+  .french {
+    --cells: 27;
+    --advance: 0.6;
+    --line: calc(1.8 * var(--cell));
+    --space: calc(0.12 * var(--cell));
+  }
+  .ruled + .ruled,
+  .models {
+    margin-top: 1.5rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    width: var(--width);
+  }
+  .models :global(.model) {
+    width: 100%;
+  }
+
+  .free {
+    margin-block: clamp(4rem, 8vw, 8rem) clamp(2.5rem, 5vw, 5rem);
+    text-align: center;
+  }
+  .free p:lang(zh) {
+    font-size: calc(var(--width) / 15);
+    line-height: 1.4;
+  }
+  .free p:lang(fr) {
+    margin-top: 0.5rem;
+    font-size: calc(var(--width) / 28);
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+  }
+
+  .phrases {
+    display: grid;
+    gap: calc(0.05 * var(--width));
+  }
+  .phrases :global(.written) {
+    width: 88%;
+    height: calc(0.18 * var(--width));
+  }
+  .credit {
+    margin-top: 3rem;
+    color: var(--quiet);
+  }
+
+  /* L'effet : chaque ligne sort de la précédente, en défilant. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .phrases .row {
+        animation-name: descend;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 130%;
+      }
+    }
+  }
+  @keyframes descend {
+    from {
+      translate: 0 -60%;
+      opacity: 0;
+    }
+  }
+</style>

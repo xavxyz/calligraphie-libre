@@ -248,12 +248,6 @@ const frenchSea = sea(-2 * WAVE * SWELLS - WAVE);
     mix-blend-mode: difference;
   }
 
-  /* Le caractère choisi dans l'index : ::highlight ne colore pas le texte d'un SVG. */
-  .well .found,
-  .water .found {
-    fill: var(--vermilion);
-  }
-
   /* L'une sous l'autre, les deux vagues ne font qu'une mer : la première n'est qu'une ligne. */
   @media (max-width: 47.99rem) {
     .water {
