@@ -138,7 +138,7 @@ const frenchSteps = dancer(frenchLines, LINE);
     text-wrap: balance;
   }
 
-  /* 直 : le texte tient sur la pointe, et l'aiguille se dresse au bord du puits. */
+  /* 直 : le texte tient sur la pointe, et l'aiguille sort de la bande noire. */
   .needle {
     display: flex;
     flex-direction: column-reverse;
@@ -173,12 +173,23 @@ const frenchSteps = dancer(frenchLines, LINE);
     --under: var(--chinese);
   }
 
-  /* 曲 : une seule ligne pliée. */
-  .well {
-    width: min(100%, 44rem);
-    aspect-ratio: 1;
-    overflow: clip;
+  /* Le noir va d'un bord à l'autre, du pied de l'aiguille à la surface de l'eau. */
+  .well,
+  .water {
+    justify-self: stretch;
+    margin-inline: calc(-1 * var(--edge));
     background: var(--ink);
+  }
+
+  /* 曲 : une seule ligne pliée. La margelle borde ce qu'on voit du puits. */
+  .well {
+    padding: clamp(4rem, 9vw, 8rem) var(--edge) clamp(6rem, 12vw, 11rem);
+  }
+  .well svg {
+    width: min(100%, 44rem);
+    margin-inline: auto;
+    overflow: clip;
+    outline: 1px solid var(--paper);
   }
   .well path {
     fill: none;
@@ -198,24 +209,22 @@ const frenchSteps = dancer(frenchLines, LINE);
     transform-origin: 50px 50px;
   }
 
-  /* 弯 : l'eau, d'un bord à l'autre. Seul « y » passe sous la surface. Le colophon en est le fond. */
+  /* 弯 : l'eau, d'un bord à l'autre. Seul « y » passe sous la surface. Le colophon en est le fond, blanc. */
   .water {
     display: flex;
     isolation: isolate;
-    justify-self: stretch;
-    margin-inline: calc(-1 * var(--edge));
-    margin-top: clamp(6rem, 12vw, 11rem);
-    background: var(--paper);
+    /* Un arrondi de pixel laisserait un filet clair dans la bande. */
+    margin-top: -4px;
   }
   .water svg {
     flex: 1;
     min-width: 0;
   }
   .sea {
-    fill: var(--ink);
+    fill: var(--paper);
   }
   .water text {
-    fill: var(--ink);
+    fill: var(--paper);
     text-anchor: middle;
   }
   .water :lang(zh) text {
@@ -246,7 +255,7 @@ const frenchSteps = dancer(frenchLines, LINE);
         fill: none;
       }
       #trough {
-        stroke: var(--ink);
+        stroke: var(--paper);
         stroke-width: 1.5;
       }
     }
