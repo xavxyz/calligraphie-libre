@@ -4,22 +4,20 @@ import { LANGUAGE_MODES } from "../site.ts";
 
 <fieldset class="switch" id="language-switch">
   <legend>Langue du manifeste</legend>
-  {
-    LANGUAGE_MODES.map(({ value, label, name }) => (
-      <label>
-        <input
-          type="radio"
-          name="language"
-          id={`language-${value}`}
-          value={value}
-          aria-label={name}
-          checked={value === "both"}
-          autocomplete="off"
-        />
-        <span aria-hidden="true">{label}</span>
-      </label>
-    ))
-  }
+  {LANGUAGE_MODES.map(({ value, label, name }) => (
+    <label>
+      <input
+        type="radio"
+        name="language"
+        id={`language-${value}`}
+        value={value}
+        aria-label={name}
+        checked={value === "both"}
+        autocomplete="off"
+      />
+      <span aria-hidden="true">{label}</span>
+    </label>
+  ))}
 </fieldset>
 {/* Avant le premier affichage du texte : la page s'ouvre dans la langue déjà choisie. */}
 <script is:inline>
@@ -88,7 +86,9 @@ import { LANGUAGE_MODES } from "../site.ts";
     min-width: 3rem;
     height: 2.25rem;
     border-radius: 99px;
-    font: 1.125rem / 1 "TW-Kai", serif;
+    font:
+      1.125rem / 1 "TW-Kai",
+      serif;
     cursor: pointer;
   }
   input {

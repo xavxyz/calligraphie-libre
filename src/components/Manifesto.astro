@@ -1,34 +1,35 @@
 ---
 import { manifesto } from "../manifesto.ts";
-import VisibleForms from "./VisibleForms.astro";
+import Phrases from "./Phrases.astro";
 
 /** Les deux paragraphes d'une phrase, montrés en grand, sur toute la largeur. */
 const LARGE = [7, 9];
-/** Le paragraphe qui nomme les trois formes visibles. */
-const FORMS = 6;
 ---
 
 <section class="section" aria-label="Le manifeste">
   <ol id="manifeste">
-    {
-      manifesto.paragraphs.map(({ number, zh, fr }) => (
-        <li id={`p${number}`} class={LARGE.includes(number) ? "large" : "facing"}>
-          <span class="number label" aria-hidden="true">
-            {number}
-          </span>
+    {manifesto.paragraphs.map(({ number, zh, fr }) => (
+      <li id={`p${number}`}>
+        <span class="number label" aria-hidden="true">
+          {number}
+        </span>
+        <div class={LARGE.includes(number) ? "large" : "facing"}>
           <p lang="zh-Hans" data-text="zh">
-            {zh}
+            {LARGE.includes(number) ? <Phrases text={zh} /> : zh}
           </p>
           <p lang="fr" data-text="fr">
             {fr}
           </p>
-          {number === FORMS && <VisibleForms />}
-        </li>
-      ))
-    }
+        </div>
+      </li>
+    ))}
   </ol>
   <p class="signature" lang="zh-Hans">
-    {manifesto.author}<br />{manifesto.place}<br />{manifesto.date}
+    {manifesto.author}
+    <br />
+    {manifesto.place}
+    <br />
+    {manifesto.date}
   </p>
   <p class="label">Traduction de {manifesto.translator}</p>
 </section>
@@ -41,30 +42,32 @@ const FORMS = 6;
     display: grid;
     gap: clamp(4rem, 7vw, 7rem);
   }
+  p {
+    text-wrap: pretty;
+  }
+  /* Le numéro pend dans la marge, sur la première ligne. */
   li {
-    position: relative;
+    display: grid;
+    grid-template-columns: 0 1fr;
+    align-items: first baseline;
   }
   .number {
-    position: absolute;
-    right: 100%;
     width: var(--edge);
+    margin-left: calc(-1 * var(--edge));
     color: var(--quiet);
     text-align: center;
   }
   /* Deux lignes de chinois font trois lignes de français : les deux textes avancent ensemble. */
   p:lang(zh) {
     font-size: var(--size-chinese);
-    line-height: 2;
-  }
-  p:lang(fr) {
-    text-wrap: pretty;
+    line-height: calc(1.5 * 1.6 * var(--size-french));
   }
   p + p {
     margin-top: 1.5rem;
   }
   .large p {
-    /* Le septième paragraphe tient en une ligne, d'une marge à l'autre. */
-    font-size: max(2rem, 100cqi / 24);
+    /* Sur un écran étroit, son premier membre de phrase tient en une ligne. */
+    font-size: min(100cqi / 11.1, 3rem);
     line-height: 1.4;
   }
   .large p:lang(fr) {
@@ -75,10 +78,22 @@ const FORMS = 6;
   .signature {
     margin-top: 5rem;
   }
+  .label {
+    margin-top: 1rem;
+  }
 
   @media (min-width: 48rem) {
     .facing p + p {
       margin-top: 0;
+    }
+    /* Le septième paragraphe tient en une ligne, d'une marge à l'autre. */
+    .large p {
+      font-size: calc(100cqi / 24);
+    }
+    /* Une seule langue : une colonne, sur la même marge que le reste. */
+    :root:not(:has(#language-both:checked)) .facing {
+      display: block;
+      max-width: 42rem;
     }
   }
 </style>

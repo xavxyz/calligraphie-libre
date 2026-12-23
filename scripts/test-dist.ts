@@ -9,8 +9,8 @@ const page = load(readFileSync(PAGE, "utf8"));
 const problems: string[] = [];
 
 const shown = {
-  zh: page('#manifeste li > p[lang="zh-Hans"]').toArray(),
-  fr: page('#manifeste li > p[lang="fr"]').toArray(),
+  zh: page('#manifeste p[lang="zh-Hans"]').toArray(),
+  fr: page('#manifeste p[lang="fr"]').toArray(),
 };
 for (const language of ["zh", "fr"] as const) {
   const texts = shown[language].map((element) => page(element).text());

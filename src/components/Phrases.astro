@@ -1,0 +1,20 @@
+---
+/**
+ * Un texte dont une ligne ne se brise qu'après sa ponctuation, tant qu'un membre de phrase
+ * tient dans la largeur. Le texte lui-même n'est pas touché.
+ */
+type Props = { text: string };
+
+const phrases = Astro.props.text.split(/(?<=[，：]|: )/);
+---
+
+{phrases.map((phrase) => (
+  <span>{phrase}</span>
+))}
+
+<style>
+  span + span {
+    display: inline-block;
+    text-wrap: balance;
+  }
+</style>

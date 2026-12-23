@@ -1,45 +1,44 @@
 ---
-import { indexCharacters } from "../characters.ts";
+import { indexCharacters, type IndexedCharacter } from "../characters.ts";
 import { manifesto } from "../manifesto.ts";
 
 const index = indexCharacters(manifesto.paragraphs);
-/** Le caractère que l'examen montre d'abord. */
-const FIRST = "自";
-const first = index.find(({ character }) => character === FIRST)!;
-const count = (occurrences: number) => `${occurrences} occurrence${occurrences > 1 ? "s" : ""}`;
+const first = index[0]!;
+const plural = (word: string, count: number) => (count > 1 ? `${word}s` : word);
+const count = ({ occurrences, paragraphs }: IndexedCharacter) =>
+  `${occurrences} ${plural("occurrence", occurrences)}, ${plural("paragraphe", paragraphs.length)}`;
 ---
 
 <section class="section facing" id="caracteres" aria-label="Les caractères du manifeste">
   <div class="inspector" aria-live="polite">
-    <p class="specimen" lang="zh-Hans" data-specimen>{first.character}</p>
-    <div class="label">
-      <p data-count>{count(first.occurrences)}</p>
-      <p>
-        {
-          manifesto.paragraphs.map(({ number }) => (
-            <a href={first.paragraphs.includes(number) ? `#p${number}` : undefined} data-paragraph>
-              {number}
-            </a>
-          ))
-        }
-      </p>
-    </div>
+    <p class="specimen" lang="zh-Hans" data-specimen>
+      {first.character}
+    </p>
+    <p class="label">
+      <span data-count>{count(first)}</span>
+      {manifesto.paragraphs.map(({ number }) => (
+        <Fragment>
+          {" "}
+          <a href={`#p${number}`} hidden={!first.paragraphs.includes(number)}>
+            {number}
+          </a>
+        </Fragment>
+      ))}
+    </p>
   </div>
   <div class="table" role="listbox" aria-label="Caractères" lang="zh-Hans">
-    {
-      index.map(({ character, occurrences, paragraphs }) => (
-        <button
-          type="button"
-          role="option"
-          aria-selected={character === FIRST ? "true" : "false"}
-          tabindex={character === FIRST ? 0 : -1}
-          data-count={count(occurrences)}
-          data-paragraphs={paragraphs.join(" ")}
-        >
-          {character}
-        </button>
-      ))
-    }
+    {index.map((entry, position) => (
+      <button
+        type="button"
+        role="option"
+        aria-selected={position === 0 ? "true" : "false"}
+        tabindex={position === 0 ? 0 : -1}
+        data-count={count(entry)}
+        data-paragraphs={entry.paragraphs.join(" ")}
+      >
+        {entry.character}
+      </button>
+    ))}
   </div>
 </section>
 
@@ -49,18 +48,14 @@ const count = (occurrences: number) => `${occurrences} occurrence${occurrences >
   const cells = [...table.querySelectorAll("button")];
   const specimen = section.querySelector("[data-specimen]")!;
   const count = section.querySelector("[data-count]")!;
-  const links = section.querySelectorAll<HTMLAnchorElement>("[data-paragraph]");
+  const links = section.querySelectorAll<HTMLAnchorElement>("a");
   let selected = table.querySelector<HTMLButtonElement>("[aria-selected=true]")!;
 
   function show(cell: HTMLButtonElement) {
     const paragraphs = cell.dataset["paragraphs"]!.split(" ");
     specimen.textContent = cell.textContent;
     count.textContent = cell.dataset["count"]!;
-    links.forEach((link, index) => {
-      const number = String(index + 1);
-      if (paragraphs.includes(number)) link.href = `#p${number}`;
-      else link.removeAttribute("href");
-    });
+    links.forEach((link) => (link.hidden = !paragraphs.includes(link.hash.slice(2))));
   }
 
   function select(cell: HTMLButtonElement) {
@@ -71,6 +66,40 @@ const count = (occurrences: number) => `${occurrences} occurrence${occurrences >
     selected.tabIndex = 0;
     show(cell);
   }
+
+  /** Rougit le caractère partout où le manifeste l'écrit. */
+  function markInText(character: string) {
+    if (!("highlights" in CSS)) return;
+    const found = new Highlight();
+    const texts = document.querySelectorAll('#manifeste p[lang="zh-Hans"]');
+    for (const text of texts) {
+      const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode as Text;
+        for (const { index } of node.data.matchAll(new RegExp(character, "g"))) {
+          found.add(
+            new StaticRange({
+              startContainer: node,
+              startOffset: index,
+              endContainer: node,
+              endOffset: index + 1,
+            }),
+          );
+        }
+      }
+    }
+    CSS.highlights.set("found", found);
+  }
+
+  /* Le paragraphe s'ouvre avec son chinois, même si l'on ne lisait que le français. */
+  links.forEach((link) =>
+    link.addEventListener("click", () => {
+      const frenchOnly = document.querySelector<HTMLInputElement>("#language-fr")!;
+      const both = document.querySelector<HTMLInputElement>("#language-both")!;
+      if (frenchOnly.checked) both.checked = true;
+      markInText(selected.textContent!.trim());
+    }),
+  );
 
   const cellOf = (event: Event) => (event.target as Element).closest("button");
 
@@ -86,21 +115,19 @@ const count = (occurrences: number) => `${occurrences} occurrence${occurrences >
 
   table.addEventListener("keydown", (event) => {
     const columns = getComputedStyle(table).gridTemplateColumns.split(" ").length;
-    const steps: Record<string, number> = {
-      ArrowLeft: -1,
-      ArrowRight: 1,
-      ArrowUp: -columns,
-      ArrowDown: columns,
-      Home: -cells.length,
-      End: cells.length,
+    const current = cells.indexOf(selected);
+    const targets: Record<string, number> = {
+      ArrowLeft: current - 1,
+      ArrowRight: current + 1,
+      ArrowUp: current - columns,
+      ArrowDown: current + columns,
+      Home: 0,
+      End: cells.length - 1,
     };
-    const step = steps[event.key];
-    if (step === undefined) return;
+    const target = targets[event.key];
+    if (target === undefined) return;
     event.preventDefault();
-    const target = cells.indexOf(selected) + step;
-    const bounded = Math.abs(step) === cells.length;
-    const next = cells[bounded ? Math.max(0, Math.min(cells.length - 1, target)) : target];
-    next?.focus();
+    cells[target]?.focus();
   });
 </script>
 
@@ -120,12 +147,12 @@ const count = (occurrences: number) => `${occurrences} occurrence${occurrences >
     font-size: 6rem;
     line-height: 1;
   }
-  a {
+  a:not([hidden]) {
     display: inline-block;
-    padding: 0.25rem 0.5rem 0.25rem 0;
+    padding-block: 0.25rem;
   }
-  a:not([href]) {
-    color: var(--rule);
+  :global(::highlight(found)) {
+    color: var(--vermilion);
   }
   .table {
     display: grid;
@@ -133,11 +160,15 @@ const count = (occurrences: number) => `${occurrences} occurrence${occurrences >
   }
   button {
     aspect-ratio: 1;
+    /* Une case atteinte au clavier ne passe pas sous l'examen collé en haut. */
+    scroll-margin-top: 13rem;
     padding: 0;
     border: 0;
     color: inherit;
     background: none;
-    font: 1.75rem / 1 "TW-Kai", serif;
+    font:
+      var(--size-chinese) / 1 "TW-Kai",
+      serif;
     cursor: pointer;
   }
   button:hover {
@@ -158,14 +189,11 @@ const count = (occurrences: number) => `${occurrences} occurrence${occurrences >
       padding-block: 6rem 0;
     }
     .specimen {
-      font-size: calc((100cqi - var(--gutter)) / 2);
+      font-size: min((100cqi - var(--gutter)) / 2, 75svh);
     }
     .table {
-      grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
       padding-top: 6rem;
-    }
-    button {
-      font-size: 2rem;
     }
   }
 </style>

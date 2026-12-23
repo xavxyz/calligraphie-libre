@@ -18,19 +18,19 @@
   --paper: #fafafa;
   --ink: #171717;
   --quiet: #6e6e6e;
-  --rule: #d9d9d9;
+  --rule: #c9c9c9;
+  /* Le rouge du 〇 au bas du scan de 龍騰虎躍. */
+  --vermilion: #d14d48;
 
-  --size-label: 0.75rem;
+  --size-label: 0.8125rem;
   --size-french: clamp(1.125rem, 1.4vw, 1.25rem);
-  --size-chinese: 1.5rem;
+  --size-chinese: clamp(1.5rem, 1.95vw, 1.75rem);
 
   --edge: clamp(1.25rem, 3vw, 3rem);
   --gutter: clamp(2rem, 7vw, 7rem);
   --between: clamp(8rem, 18vw, 16rem);
 
-  color: var(--ink);
   background: var(--paper);
-  font: 400 var(--size-french) / 1.6 "Geist", "TW-Kai", system-ui, sans-serif;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -41,6 +41,15 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+body {
+  color: var(--ink);
+  font:
+    400 var(--size-french) / 1.6 "Geist",
+    "TW-Kai",
+    system-ui,
+    sans-serif;
 }
 
 body,

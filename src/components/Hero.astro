@@ -2,6 +2,7 @@
 import { FONT_FILES, openFont } from "../fonts.ts";
 import { manifesto } from "../manifesto.ts";
 import { SITE_NAME } from "../site.ts";
+import Phrases from "./Phrases.astro";
 
 /*
  * Les deux noms du site vont d'une marge à l'autre, l'encre au bord : chaque caractère est
@@ -34,22 +35,25 @@ const frenchWidth =
 
 <header class="hero">
   <h1>
-    <span class="name name--chinese" lang="zh-Hant" style={`--width: ${chineseWidth}`}
-      >{
-        characters.map(({ character, before, after }) => (
-          <span style={`margin-inline: ${before}em ${after}em`}>{character}</span>
-        ))
-      }</span
-    >
+    <span class="name name--chinese" lang="zh-Hant" style={`--width: ${chineseWidth}`}>
+      {characters.map(({ character, before, after }) => (
+        <span style={`margin-inline: ${before}em ${after}em`}>{character}</span>
+      ))}
+    </span>{" "}
     <span
       class="name name--french"
       style={`--width: ${frenchWidth}; --before: ${-frenchBefore}em; letter-spacing: ${TRACKING}em`}
-      >{SITE_NAME.fr}</span
     >
+      {SITE_NAME.fr}
+    </span>
   </h1>
   <div class="titles facing">
-    <p lang="zh-Hans" data-text="zh">{manifesto.title}</p>
-    <p data-text="fr">{manifesto.frenchTitle}</p>
+    <p lang="zh-Hans" data-text="zh">
+      <Phrases text={manifesto.title} />
+    </p>
+    <p data-text="fr">
+      <Phrases text={manifesto.frenchTitle} />
+    </p>
   </div>
 </header>
 
@@ -76,7 +80,11 @@ const frenchWidth =
     line-height: 1.2;
   }
   .titles {
-    margin-top: 3rem;
+    margin-top: clamp(2rem, 3.5vw, 3.5rem);
+  }
+  .titles {
+    display: grid;
+    row-gap: 1rem;
   }
   .titles :lang(zh) {
     font-size: var(--size-chinese);

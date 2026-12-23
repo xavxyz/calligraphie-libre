@@ -4,54 +4,111 @@ import { FIVE_STYLES, SIXTH_STYLE } from "../passages.ts";
 
 <section class="section" aria-label="Les cinq styles et le sixième">
   <ul>
-    {
-      FIVE_STYLES.map(({ zh, fr }) => (
-        <li>
-          <span class="chinese" lang="zh-Hans">
-            {zh}
-          </span>
-          <span data-text="fr">{fr}</span>
-        </li>
-      ))
-    }
+    {FIVE_STYLES.map(({ zh, fr }) => (
+      <li>
+        <span class="chinese" lang="zh-Hans">
+          {zh}
+        </span>
+        <span data-text="fr">{fr}</span>
+      </li>
+    ))}
     <li class="sixth">
-      <span class="chinese" lang="zh-Hans">{SIXTH_STYLE.zh}</span>
-      <span data-text="fr">{SIXTH_STYLE.fr}</span>
+      <span class="chinese" lang="zh-Hans">
+        {SIXTH_STYLE.zh}
+      </span>
+      <span class="french" data-text="fr">
+        {SIXTH_STYLE.fr}
+      </span>
     </li>
   </ul>
 </section>
 
 <style>
+  /* En cqw : dans un texte vertical, cqi mesurerait la hauteur de la fenêtre. */
   section {
+    --height: 40cqw;
+    --chinese: 10cqw;
+    --sixth: 66cqw;
     container-type: inline-size;
   }
   ul {
-    --cell: 10.5cqi;
     display: grid;
-    grid-template-columns: repeat(6, var(--cell));
-    border-left: 1px dashed var(--rule);
+    grid-template-columns: repeat(5, 1fr);
   }
   li {
-    position: relative;
     display: grid;
+    align-content: start;
     justify-items: center;
-    height: 18cqi;
-    padding-top: 2.2cqi;
+    gap: 2cqw;
+    height: var(--height);
+    padding-top: 3cqw;
     border: dashed var(--rule);
     border-width: 1px 1px 1px 0;
+    font-size: var(--size-label);
+  }
+  li:first-child {
+    border-left-width: 1px;
   }
   .chinese {
-    font-size: 5.2cqi;
+    font-size: var(--chinese);
     line-height: 1.1;
+    white-space: nowrap;
     writing-mode: vertical-rl;
+  }
+  /* Le sixième ne tient pas dans une case : il perce le quadrillage. */
+  .sixth {
+    position: relative;
+    display: block;
+    grid-column: 1 / -1;
+    height: calc(0.82 * var(--sixth));
+    padding: 0;
+    border: 0;
   }
   .sixth .chinese {
     position: absolute;
-    left: -3cqi;
-    top: -3.5cqi;
-    font-size: 25cqi;
+    top: calc(-0.16 * var(--sixth));
+    left: calc(-0.27 * var(--sixth));
+    font-size: var(--sixth);
     line-height: 1;
+    letter-spacing: -0.09em;
     writing-mode: horizontal-tb;
-    white-space: nowrap;
+  }
+  .french {
+    position: absolute;
+    top: calc(0.58 * var(--sixth));
+    left: calc(0.63 * var(--sixth));
+    translate: -50%;
+  }
+
+  @media (min-width: 64rem) {
+    section {
+      --height: 19cqw;
+      --chinese: 4cqw;
+      --sixth: 27.5cqw;
+    }
+    ul {
+      grid-template-columns: repeat(6, 10.5cqw);
+    }
+    li {
+      align-content: space-evenly;
+      gap: 0;
+      padding-top: 0;
+      font-size: inherit;
+    }
+    .sixth {
+      grid-column: auto;
+      height: var(--height);
+      border: dashed var(--rule);
+      border-width: 1px 1px 1px 0;
+    }
+    .sixth .chinese {
+      top: -4.4cqw;
+      left: -4.6cqw;
+    }
+    .french {
+      top: auto;
+      bottom: 3.15cqw;
+      left: 20.4cqw;
+    }
   }
 </style>

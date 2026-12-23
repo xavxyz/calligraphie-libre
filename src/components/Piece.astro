@@ -9,7 +9,11 @@ const { title, calligrapher, freeStyleCharacters, url } = SAMPLE_PIECE;
 <section class="section" aria-label={title}>
   <div class="pair">
     <figure class="regular">
-      <p lang="zh-Hant">{[...title].map((character) => <span>{character}</span>)}</p>
+      <p lang="zh-Hant">
+        {[...title].map((character) => (
+          <span>{character}</span>
+        ))}
+      </p>
       <figcaption class="label">Régulier</figcaption>
     </figure>
     <figure>
@@ -21,10 +25,10 @@ const { title, calligrapher, freeStyleCharacters, url } = SAMPLE_PIECE;
         alt={`Scan de la pièce ${title}, à l'encre, par ${calligrapher}.`}
       />
       <figcaption class="label">
-        Style libre<br />
-        <span lang="zh-Hant">{title}</span>, de {calligrapher}. Seuls {
-          freeStyleCharacters.join(" et ")
-        } sont relevés en style libre.{" "}
+        Style libre
+        <br />
+        <span lang="zh-Hant">{title}</span>, de {calligrapher}. Seuls{" "}
+        {freeStyleCharacters.join(" et ")} sont relevés en style libre.{" "}
         <a href={url}>Voir la pièce</a>
       </figcaption>
     </figure>
