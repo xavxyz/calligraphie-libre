@@ -8,7 +8,7 @@ import { chineseCharacters } from "../src/characters.ts";
 import { FONT_FILES, openFont, undrawnCharacters } from "../src/fonts.ts";
 
 const TW_KAI = "../bei-shan-lin-shui/packages/grilles/fonts/TW-Kai-98_1.ttf";
-const GEIST_MONO = "node_modules/geist/dist/fonts/geist-mono/GeistMono-Regular.ttf";
+const GEIST_MONO = "node_modules/geist/dist/fonts/geist-mono";
 
 const range = (first: number, last: number) =>
   String.fromCodePoint(...Array.from({ length: last - first + 1 }, (_, index) => first + index));
@@ -24,4 +24,5 @@ async function subset(source: string, characters: string, target: string) {
 }
 
 await subset(TW_KAI, [...chineseCharacters()].join(""), FONT_FILES.twKai);
-await subset(GEIST_MONO, FRENCH, FONT_FILES.geistMono);
+await subset(`${GEIST_MONO}/GeistMono-Regular.ttf`, FRENCH, FONT_FILES.geistMono);
+await subset(`${GEIST_MONO}/GeistMono-SemiBold.ttf`, FRENCH, FONT_FILES.geistMonoSemiBold);

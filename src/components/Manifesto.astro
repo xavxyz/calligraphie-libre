@@ -1,9 +1,12 @@
 ---
 import { manifesto } from "../manifesto.ts";
+import { STRESSES } from "../passages.ts";
+import Emphasis from "./Emphasis.astro";
 import Phrases from "./Phrases.astro";
 
 /** Les deux paragraphes d'une phrase, montrés en grand. */
 const LARGE = [7, 9];
+const stressed = new Set(STRESSES.map(({ paragraph }) => paragraph));
 ---
 
 <section class="section" aria-label="Le manifeste">
@@ -15,10 +18,16 @@ const LARGE = [7, 9];
         </span>
         <div class:list={["facing", { large: LARGE.includes(number) }]}>
           <p lang="zh-Hans" data-text="zh">
-            {LARGE.includes(number) ? <Phrases text={zh} /> : zh}
+            {LARGE.includes(number) ? (
+              <Phrases text={zh} />
+            ) : stressed.has(number) ? (
+              <Emphasis text={zh} paragraph={number} language="zh" />
+            ) : (
+              zh
+            )}
           </p>
           <p lang="fr" data-text="fr">
-            {fr}
+            {stressed.has(number) ? <Emphasis text={fr} paragraph={number} language="fr" /> : fr}
           </p>
         </div>
       </li>

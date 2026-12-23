@@ -1,0 +1,45 @@
+---
+import { STRESSES } from "../passages.ts";
+
+/**
+ * Un texte et ses mots appuyés, les mêmes dans les deux langues : STRESSES les tient par paires.
+ * Le chinois s'appuie par des points sous les caractères (着重号), le français par la graisse.
+ */
+type Props = { text: string; paragraph: number; language: "zh" | "fr" };
+
+const { text, paragraph, language } = Astro.props;
+const words = STRESSES.filter((stress) => stress.paragraph === paragraph)
+  .map((stress) => ({ word: stress[language], at: text.indexOf(stress[language]) }))
+  .sort((a, b) => a.at - b.at);
+
+const parts: { before: string; word: string }[] = [];
+let end = 0;
+for (const { word, at } of words) {
+  if (at < end) throw new Error(`« ${word} » manque dans « ${text} », ou chevauche un autre mot.`);
+  parts.push({ before: text.slice(end, at), word });
+  end = at + word.length;
+}
+---
+
+{parts.map(({ before, word }) => (
+  <Fragment>
+    {before}
+    <em>{word}</em>
+  </Fragment>
+))}
+{text.slice(end)}
+
+<style>
+  em {
+    font-style: normal;
+  }
+  em:lang(zh) {
+    -webkit-text-emphasis: filled dot;
+    text-emphasis: filled dot;
+    -webkit-text-emphasis-position: under right;
+    text-emphasis-position: under right;
+  }
+  em:lang(fr) {
+    font-weight: 600;
+  }
+</style>

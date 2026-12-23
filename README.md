@@ -21,11 +21,11 @@ La traduction montrée est celle de 山山, revue par 戈泽宇. Ce que la relec
 
 山山 signe avec le second 山 retourné : tout 山山 affiché passe par `src/components/Shanshan.astro`.
 
-Les mots que la page reprend du manifeste (noms des styles, épigraphe) sont dans `src/passages.ts`. Le build échoue si l'un d'eux ne se lit pas dans le paragraphe cité.
+Les mots que la page reprend du manifeste (noms des styles, mots appuyés, épigraphe) sont dans `src/passages.ts`. Le build échoue si l'un d'eux ne se lit pas dans le paragraphe cité.
 
 ## Les polices
 
-Le chinois est en TW-Kai, réduite aux caractères du site. Un caractère chinois nouveau dans `src/site.ts` ou dans le manifeste demande de relancer `pnpm fonts`, avec `bei-shan-lin-shui` à côté. Le français est en Geist Mono. Les deux sont sous licence OFL 1.1, dont le texte est dans `public/licences`.
+Le chinois est en TW-Kai, réduite aux caractères du site. Un caractère chinois nouveau dans `src/site.ts` ou dans le manifeste demande de relancer `pnpm fonts`, avec `bei-shan-lin-shui` à côté. Le français est en Geist Mono, normale et demi-grasse. Les deux sont sous licence OFL 1.1, dont le texte est dans `public/licences`.
 
 ## Les animations
 

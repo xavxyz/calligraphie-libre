@@ -5,6 +5,7 @@ import * as fontkit from "fontkit";
 export const FONT_FILES = {
   twKai: "src/fonts/tw-kai.woff2",
   geistMono: "src/fonts/geist-mono.woff2",
+  geistMonoSemiBold: "src/fonts/geist-mono-semibold.woff2",
 };
 
 export function openFont(file: string): fontkit.Font {
