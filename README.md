@@ -1,6 +1,6 @@
 # 自由書法 · Calligraphie libre
 
-Le site du manifeste de 山山 sur la calligraphie libre, en chinois et en français, sur une page. Domaine prévu : calligraphie-libre.fr.
+Le site du manifeste de 山山 sur la calligraphie libre, en chinois et en français, sur une page. En ligne sur https://calligraphie-libre.netlify.app ; domaine prévu : calligraphie-libre.fr.
 
 ## Commandes
 

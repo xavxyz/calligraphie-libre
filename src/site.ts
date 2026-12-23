@@ -1,5 +1,5 @@
-/** Le domaine prévu, pas encore acheté. */
-export const SITE_URL = "https://calligraphie-libre.fr";
+/** L'adresse publiée. Le domaine prévu, calligraphie-libre.fr, n'est pas encore acheté. */
+export const SITE_URL = "https://calligraphie-libre.netlify.app";
 
 export const SITE_NAME = { zh: "自由書法", fr: "Calligraphie libre" };
 
