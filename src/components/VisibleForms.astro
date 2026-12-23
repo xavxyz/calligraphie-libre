@@ -1,0 +1,45 @@
+---
+import { VISIBLE_FORMS } from "../passages.ts";
+
+const { straight, bent, curved } = VISIBLE_FORMS;
+const FORMS = [
+  { ...straight, path: "M20 100 L180 20" },
+  { ...bent, path: "M20 20 L140 20 L110 100" },
+  { ...curved, path: "M20 20 C20 90 80 100 180 100" },
+];
+---
+
+<figure>
+  <figcaption class="label">Schéma</figcaption>
+  <ul>
+    {
+      FORMS.map(({ zh, fr, path }) => (
+        <li>
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <path d={path} />
+          </svg>
+          <span>
+            <span lang="zh-Hans">{zh}</span> <span>{fr}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</figure>
+
+<style>
+  figure {
+    grid-column: 1 / -1;
+    margin-top: 2rem;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 10;
+  }
+</style>

@@ -1,0 +1,171 @@
+---
+import { indexCharacters } from "../characters.ts";
+import { manifesto } from "../manifesto.ts";
+
+const index = indexCharacters(manifesto.paragraphs);
+/** Le caractère que l'examen montre d'abord. */
+const FIRST = "自";
+const first = index.find(({ character }) => character === FIRST)!;
+const count = (occurrences: number) => `${occurrences} occurrence${occurrences > 1 ? "s" : ""}`;
+---
+
+<section class="section facing" id="caracteres" aria-label="Les caractères du manifeste">
+  <div class="inspector" aria-live="polite">
+    <p class="specimen" lang="zh-Hans" data-specimen>{first.character}</p>
+    <div class="label">
+      <p data-count>{count(first.occurrences)}</p>
+      <p>
+        {
+          manifesto.paragraphs.map(({ number }) => (
+            <a href={first.paragraphs.includes(number) ? `#p${number}` : undefined} data-paragraph>
+              {number}
+            </a>
+          ))
+        }
+      </p>
+    </div>
+  </div>
+  <div class="table" role="listbox" aria-label="Caractères" lang="zh-Hans">
+    {
+      index.map(({ character, occurrences, paragraphs }) => (
+        <button
+          type="button"
+          role="option"
+          aria-selected={character === FIRST ? "true" : "false"}
+          tabindex={character === FIRST ? 0 : -1}
+          data-count={count(occurrences)}
+          data-paragraphs={paragraphs.join(" ")}
+        >
+          {character}
+        </button>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector("#caracteres")!;
+  const table = section.querySelector<HTMLElement>("[role=listbox]")!;
+  const cells = [...table.querySelectorAll("button")];
+  const specimen = section.querySelector("[data-specimen]")!;
+  const count = section.querySelector("[data-count]")!;
+  const links = section.querySelectorAll<HTMLAnchorElement>("[data-paragraph]");
+  let selected = table.querySelector<HTMLButtonElement>("[aria-selected=true]")!;
+
+  function show(cell: HTMLButtonElement) {
+    const paragraphs = cell.dataset["paragraphs"]!.split(" ");
+    specimen.textContent = cell.textContent;
+    count.textContent = cell.dataset["count"]!;
+    links.forEach((link, index) => {
+      const number = String(index + 1);
+      if (paragraphs.includes(number)) link.href = `#p${number}`;
+      else link.removeAttribute("href");
+    });
+  }
+
+  function select(cell: HTMLButtonElement) {
+    selected.ariaSelected = "false";
+    selected.tabIndex = -1;
+    selected = cell;
+    selected.ariaSelected = "true";
+    selected.tabIndex = 0;
+    show(cell);
+  }
+
+  const cellOf = (event: Event) => (event.target as Element).closest("button");
+
+  table.addEventListener("focusin", (event) => select(cellOf(event)!));
+  /* Safari ne donne pas le focus à un bouton cliqué. */
+  table.addEventListener("click", (event) => cellOf(event)?.focus());
+  /* Le survol montre un caractère ; en quittant la table, on retrouve celui qu'on a choisi. */
+  table.addEventListener("pointerover", (event) => {
+    const cell = cellOf(event);
+    if (cell && event.pointerType === "mouse") show(cell);
+  });
+  table.addEventListener("pointerleave", () => show(selected));
+
+  table.addEventListener("keydown", (event) => {
+    const columns = getComputedStyle(table).gridTemplateColumns.split(" ").length;
+    const steps: Record<string, number> = {
+      ArrowLeft: -1,
+      ArrowRight: 1,
+      ArrowUp: -columns,
+      ArrowDown: columns,
+      Home: -cells.length,
+      End: cells.length,
+    };
+    const step = steps[event.key];
+    if (step === undefined) return;
+    event.preventDefault();
+    const target = cells.indexOf(selected) + step;
+    const bounded = Math.abs(step) === cells.length;
+    const next = cells[bounded ? Math.max(0, Math.min(cells.length - 1, target)) : target];
+    next?.focus();
+  });
+</script>
+
+<style>
+  .inspector {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    align-self: start;
+    display: flex;
+    gap: 1.25rem;
+    align-items: end;
+    padding-block: 5rem 1rem;
+    background: var(--paper);
+  }
+  .specimen {
+    font-size: 6rem;
+    line-height: 1;
+  }
+  a {
+    display: inline-block;
+    padding: 0.25rem 0.5rem 0.25rem 0;
+  }
+  a:not([href]) {
+    color: var(--rule);
+  }
+  .table {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+  }
+  button {
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: none;
+    font: 1.75rem / 1 "TW-Kai", serif;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #ececec;
+  }
+  button[aria-selected="true"] {
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  @media (min-width: 48rem) {
+    section {
+      container-type: inline-size;
+      align-items: start;
+    }
+    .inspector {
+      display: block;
+      padding-block: 6rem 0;
+    }
+    .specimen {
+      font-size: calc((100cqi - var(--gutter)) / 2);
+    }
+    .table {
+      grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+      padding-top: 6rem;
+    }
+    button {
+      font-size: 2rem;
+    }
+  }
+</style>

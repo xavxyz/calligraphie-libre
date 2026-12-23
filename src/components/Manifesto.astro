@@ -1,0 +1,84 @@
+---
+import { manifesto } from "../manifesto.ts";
+import VisibleForms from "./VisibleForms.astro";
+
+/** Les deux paragraphes d'une phrase, montrés en grand, sur toute la largeur. */
+const LARGE = [7, 9];
+/** Le paragraphe qui nomme les trois formes visibles. */
+const FORMS = 6;
+---
+
+<section class="section" aria-label="Le manifeste">
+  <ol id="manifeste">
+    {
+      manifesto.paragraphs.map(({ number, zh, fr }) => (
+        <li id={`p${number}`} class={LARGE.includes(number) ? "large" : "facing"}>
+          <span class="number label" aria-hidden="true">
+            {number}
+          </span>
+          <p lang="zh-Hans" data-text="zh">
+            {zh}
+          </p>
+          <p lang="fr" data-text="fr">
+            {fr}
+          </p>
+          {number === FORMS && <VisibleForms />}
+        </li>
+      ))
+    }
+  </ol>
+  <p class="signature" lang="zh-Hans">
+    {manifesto.author}<br />{manifesto.place}<br />{manifesto.date}
+  </p>
+  <p class="label">Traduction de {manifesto.translator}</p>
+</section>
+
+<style>
+  section {
+    container-type: inline-size;
+  }
+  ol {
+    display: grid;
+    gap: clamp(4rem, 7vw, 7rem);
+  }
+  li {
+    position: relative;
+  }
+  .number {
+    position: absolute;
+    right: 100%;
+    width: var(--edge);
+    color: var(--quiet);
+    text-align: center;
+  }
+  /* Deux lignes de chinois font trois lignes de français : les deux textes avancent ensemble. */
+  p:lang(zh) {
+    font-size: var(--size-chinese);
+    line-height: 2;
+  }
+  p:lang(fr) {
+    text-wrap: pretty;
+  }
+  p + p {
+    margin-top: 1.5rem;
+  }
+  .large p {
+    /* Le septième paragraphe tient en une ligne, d'une marge à l'autre. */
+    font-size: max(2rem, 100cqi / 24);
+    line-height: 1.4;
+  }
+  .large p:lang(fr) {
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .signature {
+    margin-top: 5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .facing p + p {
+      margin-top: 0;
+    }
+  }
+</style>

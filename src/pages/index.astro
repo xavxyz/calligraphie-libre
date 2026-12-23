@@ -1,0 +1,47 @@
+---
+import "../styles/global.css";
+import CharacterIndex from "../components/CharacterIndex.astro";
+import Ending from "../components/Ending.astro";
+import Hero from "../components/Hero.astro";
+import LanguageSwitch from "../components/LanguageSwitch.astro";
+import Manifesto from "../components/Manifesto.astro";
+import Piece from "../components/Piece.astro";
+import Styles from "../components/Styles.astro";
+import geist from "../fonts/geist.woff2?url";
+import twKai from "../fonts/tw-kai.woff2?url";
+import { manifesto } from "../manifesto.ts";
+import { SITE_NAME } from "../site.ts";
+
+const title = `${SITE_NAME.zh} · ${SITE_NAME.fr}`;
+const description = `${manifesto.title}. ${manifesto.frenchTitle}`;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:locale" content="fr_FR" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={twKai} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <LanguageSwitch />
+    <main>
+      <Hero />
+      <Styles />
+      <Manifesto />
+      <CharacterIndex />
+      <Piece />
+    </main>
+    <Ending />
+  </body>
+</html>

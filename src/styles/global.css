@@ -1,0 +1,118 @@
+@font-face {
+  font-family: "TW-Kai";
+  src: url("../fonts/tw-kai.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/geist.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/geist-mono.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --paper: #fafafa;
+  --ink: #171717;
+  --quiet: #6e6e6e;
+  --rule: #d9d9d9;
+
+  --size-label: 0.75rem;
+  --size-french: clamp(1.125rem, 1.4vw, 1.25rem);
+  --size-chinese: 1.5rem;
+
+  --edge: clamp(1.25rem, 3vw, 3rem);
+  --gutter: clamp(2rem, 7vw, 7rem);
+  --between: clamp(8rem, 18vw, 16rem);
+
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 var(--size-french) / 1.6 "Geist", "TW-Kai", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ol,
+ul,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+[lang|="zh"] {
+  font-family: "TW-Kai", serif;
+  line-break: strict;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: 2px solid;
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+/* Le texte de l'interface, distinct de celui du manifeste. */
+.label {
+  font-family: "Geist Mono", "TW-Kai", monospace;
+  font-size: var(--size-label);
+  line-height: 1.5;
+}
+
+.section {
+  margin: var(--between) var(--edge) 0;
+}
+
+/* Le chinois à gauche, le français à droite. */
+@media (min-width: 48rem) {
+  .facing {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--gutter);
+    align-items: first baseline;
+  }
+}
+
+/* Le choix de langue : sans lui, les deux se montrent. */
+:root:has(#language-zh:checked) [data-text="fr"],
+:root:has(#language-fr:checked) [data-text="zh"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,84 @@
+---
+import { FONT_FILES, openFont } from "../fonts.ts";
+import { manifesto } from "../manifesto.ts";
+import { SITE_NAME } from "../site.ts";
+
+/*
+ * Les deux noms du site vont d'une marge à l'autre, l'encre au bord : chaque caractère est
+ * placé d'après le dessin de son glyphe, et non d'après son carré, dont le blanc varie.
+ */
+const twKai = openFont(FONT_FILES.twKai);
+const geist = openFont(FONT_FILES.geist);
+
+/** L'écart d'encre entre deux caractères, en em. */
+const GAP = 0.23;
+const TRACKING = -0.05;
+
+const em = (font: typeof twKai, value: number) => value / font.unitsPerEm;
+const characters = [...SITE_NAME.zh].map((character, index) => {
+  const { bbox, advanceWidth } = twKai.glyphForCodePoint(character.codePointAt(0)!);
+  return {
+    character,
+    before: em(twKai, -bbox.minX) + (index > 0 ? GAP : 0),
+    after: em(twKai, bbox.maxX - advanceWidth),
+    ink: em(twKai, bbox.maxX - bbox.minX),
+  };
+});
+const chineseWidth = characters.reduce((sum, { ink }) => sum + ink, GAP * (characters.length - 1));
+
+const frenchRun = geist.layout(SITE_NAME.fr);
+const frenchBefore = em(geist, frenchRun.bbox.minX);
+const frenchWidth =
+  em(geist, frenchRun.bbox.maxX - frenchRun.bbox.minX) + TRACKING * (SITE_NAME.fr.length - 1);
+---
+
+<header class="hero">
+  <h1>
+    <span class="name name--chinese" lang="zh-Hant" style={`--width: ${chineseWidth}`}
+      >{
+        characters.map(({ character, before, after }) => (
+          <span style={`margin-inline: ${before}em ${after}em`}>{character}</span>
+        ))
+      }</span
+    >
+    <span
+      class="name name--french"
+      style={`--width: ${frenchWidth}; --before: ${-frenchBefore}em; letter-spacing: ${TRACKING}em`}
+      >{SITE_NAME.fr}</span
+    >
+  </h1>
+  <div class="titles facing">
+    <p lang="zh-Hans" data-text="zh">{manifesto.title}</p>
+    <p data-text="fr">{manifesto.frenchTitle}</p>
+  </div>
+</header>
+
+<style>
+  .hero {
+    container-type: inline-size;
+    margin-inline: var(--edge);
+    padding-top: 7rem;
+  }
+  .name {
+    display: block;
+    font-size: calc(100cqi / var(--width));
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .name--chinese {
+    line-height: 1;
+  }
+  .name--chinese span {
+    display: inline-block;
+  }
+  .name--french {
+    margin-inline-start: var(--before);
+    line-height: 1.2;
+  }
+  .titles {
+    margin-top: 3rem;
+  }
+  .titles :lang(zh) {
+    font-size: var(--size-chinese);
+  }
+</style>

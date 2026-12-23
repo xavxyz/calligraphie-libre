@@ -1,0 +1,57 @@
+---
+import { FIVE_STYLES, SIXTH_STYLE } from "../passages.ts";
+---
+
+<section class="section" aria-label="Les cinq styles et le sixième">
+  <ul>
+    {
+      FIVE_STYLES.map(({ zh, fr }) => (
+        <li>
+          <span class="chinese" lang="zh-Hans">
+            {zh}
+          </span>
+          <span data-text="fr">{fr}</span>
+        </li>
+      ))
+    }
+    <li class="sixth">
+      <span class="chinese" lang="zh-Hans">{SIXTH_STYLE.zh}</span>
+      <span data-text="fr">{SIXTH_STYLE.fr}</span>
+    </li>
+  </ul>
+</section>
+
+<style>
+  section {
+    container-type: inline-size;
+  }
+  ul {
+    --cell: 10.5cqi;
+    display: grid;
+    grid-template-columns: repeat(6, var(--cell));
+    border-left: 1px dashed var(--rule);
+  }
+  li {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    height: 18cqi;
+    padding-top: 2.2cqi;
+    border: dashed var(--rule);
+    border-width: 1px 1px 1px 0;
+  }
+  .chinese {
+    font-size: 5.2cqi;
+    line-height: 1.1;
+    writing-mode: vertical-rl;
+  }
+  .sixth .chinese {
+    position: absolute;
+    left: -3cqi;
+    top: -3.5cqi;
+    font-size: 25cqi;
+    line-height: 1;
+    writing-mode: horizontal-tb;
+    white-space: nowrap;
+  }
+</style>
