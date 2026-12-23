@@ -1,5 +1,6 @@
 ---
 import { manifesto } from "../manifesto.ts";
+import { FRENCH_SIGNATURE } from "../site.ts";
 import Phrases from "./Phrases.astro";
 
 /** Les deux paragraphes d'une phrase, montrés en grand, sur toute la largeur. */
@@ -24,13 +25,22 @@ const LARGE = [7, 9];
       </li>
     ))}
   </ol>
-  <p class="signature" lang="zh-Hans">
-    {manifesto.author}
-    <br />
-    {manifesto.place}
-    <br />
-    {manifesto.date}
-  </p>
+  <div class="signature facing">
+    <p lang="zh-Hans" data-text="zh">
+      {manifesto.author}
+      <br />
+      {manifesto.place}
+      <br />
+      {manifesto.date}
+    </p>
+    <p lang="fr" data-text="fr">
+      {FRENCH_SIGNATURE.author}
+      <br />
+      {FRENCH_SIGNATURE.place}
+      <br />
+      {FRENCH_SIGNATURE.date}
+    </p>
+  </div>
   <p class="label">
     Traduction de <span lang="zh-Hans">{manifesto.translator}</span>
   </p>

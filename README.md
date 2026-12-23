@@ -15,13 +15,13 @@ Le site du manifeste de 山山 sur la calligraphie libre, en chinois et en fran�
 
 ## Le texte
 
-`content/manifeste.yaml` est la copie exacte du fichier du même nom dans `bei-shan-lin-shui`, qui fait autorité. On ne le corrige pas ici, même une coquille : on corrige l'original, puis on le recopie. Quand les deux dépôts sont côte à côte, `pnpm check` échoue si les fichiers diffèrent. Netlify bâtit sans le dépôt voisin.
+`content/manifeste.yaml` est la copie du fichier du même nom dans `bei-shan-lin-shui`, qui fait autorité ; seul le champ `source` diffère, sans chemin personnel. On ne le corrige pas ici, même une coquille : on corrige l'original, puis on le recopie. Quand les deux dépôts sont côte à côte, `pnpm check` échoue si le reste diffère. Netlify bâtit sans le dépôt voisin.
 
 Les mots que la page reprend du manifeste (noms des styles, épigraphe) sont dans `src/passages.ts`. Le build échoue si l'un d'eux ne se lit pas dans le paragraphe cité.
 
 ## Les polices
 
-Le chinois est en TW-Kai, réduite aux caractères du site. Un caractère chinois nouveau dans `src/site.ts` ou dans le manifeste demande de relancer `pnpm fonts`, avec `bei-shan-lin-shui` à côté. Le français est en Geist et Geist Mono. Les trois sont sous licence OFL 1.1, dont le texte est dans `public/licences`.
+Le chinois est en TW-Kai, réduite aux caractères du site. Un caractère chinois nouveau dans `src/site.ts` ou dans le manifeste demande de relancer `pnpm fonts`, avec `bei-shan-lin-shui` à côté. Le français est en Geist Mono. Les deux sont sous licence OFL 1.1, dont le texte est dans `public/licences`.
 
 ## La pièce
 

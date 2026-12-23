@@ -9,6 +9,12 @@ export const LANGUAGE_MODES = [
   { value: "fr", label: "法", name: "Français" },
 ] as const;
 
+/**
+ * La signature du manifeste en français. Le nom suit la traduction (« Écrit par Shanshan SUN ») ;
+ * le lieu et la date n'y sont pas : ils sont traduits ici, pas par 山山.
+ */
+export const FRENCH_SIGNATURE = { author: "Shanshan SUN", place: "à Paris", date: "juillet 2004" };
+
 /** La pièce montrée en exemple, selon sa fiche (content/pieces/long-teng-hu-yue de 背山臨水). */
 export const SAMPLE_PIECE = {
   title: "龍騰虎躍",
