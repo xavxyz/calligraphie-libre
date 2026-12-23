@@ -13,6 +13,23 @@ const RATIO = 0.72;
 const turns = Array.from({ length: 16 }, (_, turn) => RATIO ** turn);
 /** En défilant, on descend de quatre tours : la figure retombe sur elle-même. */
 const fall = RATIO ** -4;
+
+/**
+ * Le danseur, du haut vers le bas : un caractère par pas en chinois, une ligne courte en français.
+ * `height` est la distance à la pointe, en rem : plus on est haut, plus on s'écarte, et plus tard.
+ */
+const CHARACTER = 2.75;
+const LINE = 1.75;
+const dancer = (steps: string[], size: number) =>
+  steps.map((text, index) => ({ text, height: (steps.length - 1 - index) * size }));
+const frenchLines = needle.fr.split(" ").reduce<string[]>((lines, word) => {
+  const longer = `${lines.at(-1)} ${word}`;
+  return lines.length > 0 && longer.length <= 14
+    ? [...lines.slice(0, -1), longer]
+    : [...lines, word];
+}, []);
+const chineseSteps = dancer([...needle.zh], CHARACTER);
+const frenchSteps = dancer(frenchLines, LINE);
 ---
 
 <div class="plates">
@@ -27,10 +44,21 @@ const fall = RATIO ** -4;
 
   <div class="needle" data-appear>
     <p lang="zh-Hans" data-text="zh">
-      {needle.zh}
+      {chineseSteps.map(({ text, height }) => (
+        <span class="step" style={`--height: ${height}`}>
+          {text}
+        </span>
+      ))}
     </p>
-    <p lang="fr" data-text="fr">
-      {needle.fr}
+    <p lang="fr" data-text="fr" style={`--chinese: ${chineseSteps.length * CHARACTER}`}>
+      {frenchSteps.map(({ text, height }, index) => (
+        <Fragment>
+          {index > 0 && " "}
+          <span class="step" style={`--height: ${height}`}>
+            {text}
+          </span>
+        </Fragment>
+      ))}
     </p>
   </div>
 
@@ -133,8 +161,16 @@ const fall = RATIO ** -4;
     line-height: 1;
     writing-mode: vertical-rl;
   }
-  .needle p:lang(fr) {
-    width: 14ch;
+  .step {
+    --from-point: calc(var(--height) + var(--under, 0));
+    display: inline-block;
+  }
+  .needle p:lang(fr) .step {
+    display: block;
+  }
+  /* Dans les deux langues, le français danse sur le chinois. */
+  :root:has(#language-both:checked) .needle p:lang(fr) {
+    --under: var(--chinese);
   }
 
   /* 曲 : une seule ligne pliée. */
@@ -216,7 +252,7 @@ const fall = RATIO ** -4;
     }
   }
 
-  /* On descend dans le puits en défilant : rien ne bouge seul. */
+  /* On danse et on descend dans le puits en défilant : rien ne bouge seul. */
   @media (prefers-reduced-motion: no-preference) {
     /* En propriétés longues : la minification fondrait la ligne de temps dans `animation`, invalide. */
     @supports (animation-timeline: view()) {
@@ -226,6 +262,36 @@ const fall = RATIO ** -4;
         animation-fill-mode: both;
         animation-timeline: view();
       }
+      .needle {
+        view-timeline: --needle;
+      }
+      .step {
+        animation-name: dance;
+        animation-timing-function: ease-in-out;
+        animation-fill-mode: both;
+        animation-timeline: --needle;
+        /* Le haut du corps suit le pied avec un peu de retard : la colonne ondule. */
+        animation-range: cover calc(var(--from-point) * 0.4%) cover
+          calc(90% + var(--from-point) * 0.4%);
+      }
+    }
+  }
+  /* Le pas s'écarte d'autant plus qu'il est haut : le pied reste sur la pointe. */
+  @keyframes dance {
+    0%,
+    100% {
+      translate: 0;
+      rotate: 0deg;
+    }
+    12%,
+    56% {
+      translate: calc(var(--from-point) * 0.12rem);
+      rotate: 7deg;
+    }
+    34%,
+    78% {
+      translate: calc(var(--from-point) * -0.12rem);
+      rotate: -7deg;
     }
   }
   @keyframes fall {
