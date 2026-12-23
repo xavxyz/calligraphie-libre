@@ -33,7 +33,7 @@ Les durées et les courbes sont dans `src/styles/global.css`, d'après _Animatio
 
 ## L'ouverture
 
-La page s'ouvre vue de loin, du titre à la première phrase du paragraphe 9, avec 自由書法 à la verticale. Le premier défilement l'agrandit jusqu'à 100 % et couche le titre d'un quart de tour ; ensuite, la page défile normalement. Le trajet du titre est calculé d'après l'encre des glyphes dans `src/opening.ts`, la mise en page et ses animations sont dans `src/components/Opening.astro`, et l'échelle de départ, qui dépend de la fenêtre, dans `src/components/OpeningScroll.astro`. Une ancre ou un rechargement plus bas mènent droit à 100 %. Sans JavaScript, sans animations liées au défilement ou avec « réduire les animations », il n'y a pas d'ouverture.
+La page s'ouvre vue de loin, du titre à la première phrase du paragraphe 9, avec 自由書法 à la verticale ; sur un téléphone, elle part de 30 %, pour que le titre se lise. Le premier défilement l'agrandit jusqu'à 100 % et couche le titre d'un quart de tour ; ensuite, la page défile normalement. Le trajet du titre est calculé d'après l'encre des glyphes dans `src/opening.ts`, la mise en page et ses animations sont dans `src/components/Opening.astro`, et l'échelle de départ, qui dépend de la fenêtre, dans `src/components/OpeningScroll.astro`. Une ancre ou un rechargement plus bas mènent droit à 100 %. Sans JavaScript, sans animations liées au défilement ou avec « réduire les animations », il n'y a pas d'ouverture.
 
 ## Les cinq styles
 

@@ -9,6 +9,9 @@ import { rowWidth, startPush } from "../opening.ts";
     const main = document.querySelector("main");
     const last = main.querySelector(".thesis");
     const name = main.querySelector(".name--chinese");
+    /* Sur un téléphone, la page est trop longue : entière, son titre ne se lirait plus. */
+    const phone = matchMedia("(max-width: 47.99rem)");
+    const PHONE_START = 0.3;
     const pageTop = (element) => {
       let top = 0;
       for (let e = element; e; e = e.offsetParent) top += e.offsetTop;
@@ -23,7 +26,10 @@ import { rowWidth, startPush } from "../opening.ts";
       const pinned = parseFloat(getComputedStyle(main).top) || 0;
       /* Un blanc sous la dernière ligne, pour que la page se voie finir. */
       const room = root.clientHeight * 0.94 - pinned;
-      root.style.setProperty("--start", Math.min(room / height, 1).toFixed(4));
+      root.style.setProperty(
+        "--start",
+        Math.min(Math.max(room / height, phone.matches ? PHONE_START : 0), 1).toFixed(4),
+      );
     };
     fit();
     /* La hauteur change avec les polices, la langue et la largeur. */
