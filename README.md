@@ -2,6 +2,8 @@
 
 Le site du manifeste de 山山 sur la calligraphie libre, en chinois et en français, sur une page. En ligne sur https://calligraphie-libre.netlify.app ; domaine prévu : calligraphie-libre.fr.
 
+![Le paragraphe 7 : 龍騰虎躍 en régulière, dans les neuf cases du 九宮格, puis les mêmes caractères écrits librement par 戈](docs/images/une-image-et-mille.png)
+
 ## Commandes
 
 | Commande       | Ce qu'elle fait                                                          |

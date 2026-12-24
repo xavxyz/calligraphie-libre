@@ -1,13 +1,13 @@
 ---
 import { models } from "../writings.ts";
 
-/** Le modèle unique : la régulière, dans son carreau. */
+/** Le modèle unique : la régulière, dans les neuf cases du 九宮格. */
 type Props = { character: string };
 const { character } = Astro.props;
 ---
 
 <svg class="model" viewBox="0 0 1000 1000" data-model={character} aria-hidden="true">
-  <path class="ruled" d="M0 0H1000V1000H0ZM500 0V1000M0 500H1000"></path>
+  <path class="ruled" d="M0 0H1000V1000H0ZM333.33 0V1000M666.67 0V1000M0 333.33H1000M0 666.67H1000"></path>
   <path d={models[character]}></path>
 </svg>
 
