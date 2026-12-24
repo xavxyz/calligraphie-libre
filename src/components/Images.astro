@@ -136,6 +136,10 @@ import Written from "./Written.astro";
         animation-timeline: view();
         animation-range: entry 0% entry 130%;
       }
+      /* Vue de loin, la page montre déjà toutes les lignes ; elles attendent leur tour à l'arrivée, hors de l'écran. */
+      :global(:root[data-travelling]) .phrases .row {
+        animation-name: none;
+      }
     }
   }
   @keyframes descend {
