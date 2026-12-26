@@ -13,6 +13,7 @@
     "check": "node scripts/check.ts && astro check",
     "build": "pnpm check && astro build && pnpm test",
     "test": "node scripts/test-dist.ts",
+    "check:pr": "node scripts/check-pr.ts",
     "preview": "astro preview"
   },
   "dependencies": {
