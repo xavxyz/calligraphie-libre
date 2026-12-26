@@ -26,9 +26,10 @@ export const CREDIT = {
 
 export const SIBLING_SITE_URL = "https://beishanlinshui.netlify.app";
 
-/** L'estampage d'où viennent 行 et 書 de src/assets/styles/xing.svg. */
-export const RUNNING_SCRIPT_URL =
-  "https://commons.wikimedia.org/wiki/File:NPM-故帖000014_宋拓聖教序_冊.pdf";
+/** Les sources d'où viennent zhuan.svg et li.svg, dans src/assets/styles. */
+export const SEAL_SCRIPT_URL = "https://commons.wikimedia.org/wiki/File:道-seal.svg";
+export const CLERICAL_SCRIPT_URL =
+  "https://commons.wikimedia.org/wiki/File:NPM-故書000175_元俞和篆隸千文_冊.pdf";
 
-/** La licence de cet estampage. */
+/** La licence du second. */
 export const CC_BY_URL = "https://creativecommons.org/licenses/by/4.0/deed.fr";

@@ -46,19 +46,19 @@ La page s'ouvre vue de loin, du titre à la première phrase du paragraphe 9, av
 
 Un téléphone peut grossir tous les textes. `src/components/TextScale.astro` mesure ce grossissement dans `--text-scale` ; tout texte calé sur une largeur (`cqi`, `cqw`) doit diviser son corps par cette valeur, sinon il sort de l'écran. Le texte de lecture reste grossi.
 
-## Les cinq styles
+## Les six styles
 
-Dans `src/assets/styles`, chaque style écrit son propre nom. Les tracés viennent de ces sources, mis à l'échelle et posés l'un sous l'autre :
+Un seul caractère, 道, dans les cinq styles puis en libre. Sauf pour le sigillaire, déjà vectoriel, `scripts/styles.py` relève chaque forme sur un recadrage de `scripts/dao`, sans la redessiner, dans `src/assets/styles`. Les cinq premières ont la même surface, le sigillaire un peu moins, car il est haut ; la sixième sort du quadrillage.
 
 | Fichier | Style | Source | Licence |
 | --- | --- | --- | --- |
-| `zhuan.svg` | sigillaire | Wikimedia Commons, `篆-seal.svg` et `書-seal.svg` | domaine public |
-| `li.svg` | scribes | Wikimedia Commons, `隸-clerical-han.svg` et `書-clerical-han.svg` | domaine public |
-| `zheng.svg` | régulière | TW-Kai | OFL 1.1 |
-| `xing.svg` | courante | National Palace Museum, Taipei, 宋拓聖教序 (故帖000014), par Wikimedia Commons : 行 page 71 du PDF, 書 page 81 | CC BY 4.0 |
-| `cao.svg` | cursive | Liu Jian Mao Cao (`google/fonts`, `ofl/liujianmaocao`) | OFL 1.1 |
+| `zhuan.svg` | sigillaire | la forme du 說文解字, tracé de Wikimedia Commons, `道-seal.svg` ; seul le cadre change | domaine public |
+| `li.svg` | scribes | 俞和 (Yuan), 篆隸千文, « 朝問道 », au pinceau : National Palace Museum, Taipei (故書000175), par Wikimedia Commons, page 5 du PDF | CC BY 4.0 |
+| `zheng.svg`, `xing.svg`, `cao.svg`, `ziyou.svg` | régulière, courante, cursive, libre | écrits par 山山, photographiés | |
 
-Dans la courante, 行 est vectorisé d'après l'estampage (想行識) ; 書 est redessiné trait par trait sur celui de 中書侍郎. Seule la cursive est en simplifié (草书).
+Le script écarte ce qui n'est pas le trait, comme le crayon de la régulière. Le papier est mesuré autour de chaque point : un seuil unique percerait les bouts pâles du 道 libre. `uv run … scripts/styles.py <dossier>` y écrit une planche par forme, contour posé sur la source.
+
+Les estampages de stèles (嶧山碑, 史晨碑) ont été essayés puis écartés : à cette taille, l'usure de la pierre brouille le trait.
 
 ## Une image et mille
 

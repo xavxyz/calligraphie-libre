@@ -4,6 +4,7 @@ import { load } from "cheerio";
 import { SYSTEM_DRAWN } from "../src/characters.ts";
 import { FONT_FILES, openFont, undrawnCharacters } from "../src/fonts.ts";
 import { manifesto } from "../src/manifesto.ts";
+import { FIVE_STYLES, SIXTH_STYLE } from "../src/passages.ts";
 import { SITE_NAME } from "../src/site.ts";
 import { PHRASE, free, sameSource, writings } from "../src/writings.ts";
 
@@ -43,6 +44,23 @@ for (const language of ["zh", "fr"] as const) {
 const name = page("h1 .name--chinese");
 if (name.attr("aria-label") !== SITE_NAME.zh || name.find("svg path").length !== 3) {
   problems.push(`Le titre ne se lit plus ${SITE_NAME.zh}, ou n'a plus ses trois formes.`);
+}
+
+/* Les six styles : le même 道, six formes différentes, chacune avec son nom. */
+const styles = page('[aria-label="Les cinq styles et le sixième"] li').toArray();
+const names = [...FIVE_STYLES, SIXTH_STYLE];
+const forms = new Set(styles.map((style) => page(style).find("svg path").attr("d")));
+if (
+  styles.length !== names.length ||
+  forms.size !== names.length ||
+  forms.has(undefined) ||
+  !names.every(
+    ({ zh, fr }, index) =>
+      page(styles[index]!).find("svg").attr("aria-label") === `道，${zh}` &&
+      page(styles[index]!).text().trim() === fr,
+  )
+) {
+  problems.push("Les six styles n'écrivent plus six 道 différents, chacun avec son nom.");
 }
 
 /* Côté classique, une seule forme par caractère ; côté libre, aucune écriture deux fois sur la page. */

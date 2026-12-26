@@ -1,5 +1,5 @@
 ---
-import { CC_BY_URL, RUNNING_SCRIPT_URL, SIBLING_SITE_URL } from "../site.ts";
+import { CC_BY_URL, CLERICAL_SCRIPT_URL, SEAL_SCRIPT_URL, SIBLING_SITE_URL } from "../site.ts";
 import Field from "./Field.astro";
 ---
 
@@ -7,13 +7,13 @@ import Field from "./Field.astro";
   <Field />
   <p class="credits label">
     <span>
-      Polices <a href="/licences/TW-Kai.OFL.txt">TW-Kai</a>,{" "}
-      <a href="/licences/Geist.OFL.txt">Geist Mono</a> et{" "}
-      <a href="/licences/LiuJianMaoCao.OFL.txt">Liu Jian Mao Cao</a>, licence OFL 1.1
+      Polices <a href="/licences/TW-Kai.OFL.txt">TW-Kai</a> et{" "}
+      <a href="/licences/Geist.OFL.txt">Geist Mono</a>, licence OFL 1.1
     </span>
     <span>
-      Courante d'après un <a href={RUNNING_SCRIPT_URL}>estampage du Shengjiao xu</a>, National
-      Palace Museum, Taipei, <a href={CC_BY_URL}>CC BY 4.0</a>
+      Les six styles : sigillaire d'après le <a href={SEAL_SCRIPT_URL}>Shuowen jiezi</a> ; scribes
+      d'après <a href={CLERICAL_SCRIPT_URL}>Yu He</a>, National Palace Museum, Taipei,{" "}
+      <a href={CC_BY_URL}>CC BY 4.0</a> ; régulière, courante, cursive et libre de Shānshān
     </span>
     <a href={SIBLING_SITE_URL}>beishanlinshui.netlify.app</a>
   </p>
