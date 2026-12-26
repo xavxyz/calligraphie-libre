@@ -4,9 +4,10 @@ import Li from "../assets/styles/li.svg";
 import Xing from "../assets/styles/xing.svg";
 import Zheng from "../assets/styles/zheng.svg";
 import Zhuan from "../assets/styles/zhuan.svg";
+import Ziyou from "../assets/styles/ziyou.svg";
 import { FIVE_STYLES, SIXTH_STYLE } from "../passages.ts";
 
-/** Chaque style écrit son propre nom, dans l'ordre de FIVE_STYLES. */
+/** Le même caractère, 道, dans chaque style, dans l'ordre de FIVE_STYLES (scripts/styles.py). */
 const WRITTEN = [Zhuan, Li, Zheng, Xing, Cao];
 const styles = FIVE_STYLES.map((style, index) => ({ ...style, Written: WRITTEN[index]! }));
 ---
@@ -15,14 +16,12 @@ const styles = FIVE_STYLES.map((style, index) => ({ ...style, Written: WRITTEN[i
   <ul>
     {styles.map(({ zh, fr, Written }, order) => (
       <li style={`--order: ${order}`} data-appear>
-        <Written class="written" role="img" aria-label={zh} lang="zh-Hans" />
+        <Written class="written" role="img" aria-label={`道，${zh}`} lang="zh-Hans" />
         <span data-text="fr">{fr}</span>
       </li>
     ))}
     <li class="sixth" style={`--order: ${styles.length}`} data-appear>
-      <span class="chinese" lang="zh-Hans">
-        {SIXTH_STYLE.zh}
-      </span>
+      <Ziyou class="free" role="img" aria-label={`道，${SIXTH_STYLE.zh}`} lang="zh-Hans" />
       <span class="french" data-text="fr">
         {SIXTH_STYLE.fr}
       </span>
@@ -33,9 +32,9 @@ const styles = FIVE_STYLES.map((style, index) => ({ ...style, Written: WRITTEN[i
 <style>
   /* En cqw : dans un texte vertical, cqi mesurerait la hauteur de la fenêtre. */
   section {
-    --height: 40cqw;
-    --written: 25cqw;
-    --sixth: 66cqw;
+    --height: 30cqw;
+    --written: 18cqw;
+    --sixth: 84cqw;
     container-type: inline-size;
   }
   ul {
@@ -59,39 +58,36 @@ const styles = FIVE_STYLES.map((style, index) => ({ ...style, Written: WRITTEN[i
     border-left-width: 1px;
   }
   .written {
-    width: auto;
+    width: var(--written);
     height: var(--written);
   }
-  /* Le sixième ne tient pas dans une case : il perce le quadrillage. */
+  /* Le sixième ne tient pas dans une case : il perce le quadrillage, ou passe dessous sur un téléphone. */
   .sixth {
     position: relative;
     display: block;
     grid-column: 1 / -1;
-    height: calc(0.82 * var(--sixth));
+    height: calc(4cqw + var(--sixth));
     padding: 0;
     border: 0;
   }
-  .sixth .chinese {
+  .free {
     position: absolute;
-    top: calc(-0.16 * var(--sixth));
-    left: calc(-0.27 * var(--sixth));
-    font-size: calc(var(--sixth) / var(--text-scale));
-    line-height: 1;
-    letter-spacing: -0.09em;
-    white-space: nowrap;
+    top: 4cqw;
+    left: 6cqw;
+    width: auto;
+    height: var(--sixth);
   }
   .french {
     position: absolute;
-    top: calc(0.58 * var(--sixth));
-    left: calc(0.63 * var(--sixth));
-    translate: -50%;
+    bottom: 0;
+    left: 80cqw;
   }
 
   @media (min-width: 64rem) {
     section {
       --height: 19cqw;
-      --written: 11cqw;
-      --sixth: 27.5cqw;
+      --written: 9.4cqw;
+      --sixth: 31cqw;
     }
     ul {
       grid-template-columns: repeat(6, 10.5cqw);
@@ -109,15 +105,14 @@ const styles = FIVE_STYLES.map((style, index) => ({ ...style, Written: WRITTEN[i
       border: dashed var(--rule);
       border-width: 1px 1px 1px 0;
     }
-    .sixth .chinese {
-      top: -4.4cqw;
-      left: -4.6cqw;
+    .free {
+      top: calc((var(--height) - var(--sixth)) / 2);
+      left: 3cqw;
     }
     .french {
-      top: auto;
       /* Sur la ligne des cinq autres noms, que space-evenly place dans leur case. */
       bottom: calc((var(--height) - var(--written) - 1.6em) / 3);
-      left: 20.4cqw;
+      left: 31cqw;
     }
   }
 </style>
