@@ -33,9 +33,13 @@ Le chinois est en TW-Kai, réduite aux caractères du site. Un caractère chinoi
 
 Les durées et les courbes sont dans `src/styles/global.css`, d'après _Animation at Work_ de Rachel Nabors. Un élément marqué `data-appear` paraît une fois, en entrant à l'écran ; `--order` le fait attendre son tour. Au changement de langue, le texte qui reste glisse à sa place et l'autre s'efface (View Transitions). Avec « réduire les animations », il ne reste que des fondus.
 
+## Le titre
+
+自由書法 est calligraphié par 戈 : 自由 en un seul caractère (合文), 書, puis 法 avec 水 entier. `scripts/title.py` relève la colonne de droite de la photo `scripts/title.heic`, sans la redessiner, dans `src/title.json`. Les trois formes gardent une seule échelle. En ligne, leurs corps s'alignent par le milieu et le trait vertical de 自由 sort par le haut (`rise`). Le titre n'est plus du texte : `aria-label` le dit, et `pnpm test` le vérifie.
+
 ## L'ouverture
 
-La page s'ouvre vue de loin, du titre à la première phrase du paragraphe 9, avec 自由書法 à la verticale ; sur un téléphone, elle part de 30 %, pour que le titre se lise. Le premier défilement l'agrandit jusqu'à 100 % et couche le titre d'un quart de tour ; ensuite, la page défile normalement. Le trajet du titre est calculé d'après l'encre des glyphes dans `src/opening.ts`, la mise en page et ses animations sont dans `src/components/Opening.astro`, et l'échelle de départ, qui dépend de la fenêtre, dans `src/components/OpeningScroll.astro`. Une ancre ou un rechargement plus bas mènent droit à 100 %. Sans JavaScript, sans animations liées au défilement ou avec « réduire les animations », il n'y a pas d'ouverture.
+La page s'ouvre vue de loin, du titre à la première phrase du paragraphe 9, avec 自由書法 à la verticale ; sur un téléphone, elle part de 30 %, pour que le titre se lise. Le premier défilement l'agrandit jusqu'à 100 % et couche le titre d'un quart de tour ; ensuite, la page défile normalement. Le trajet du titre est calculé d'après l'encre de la calligraphie dans `src/opening.ts`, la mise en page et ses animations sont dans `src/components/Opening.astro`, et l'échelle de départ, qui dépend de la fenêtre, dans `src/components/OpeningScroll.astro`. Une ancre ou un rechargement plus bas mènent droit à 100 %. Sans JavaScript, sans animations liées au défilement ou avec « réduire les animations », il n'y a pas d'ouverture.
 
 ## Le texte grossi par l'appareil
 
