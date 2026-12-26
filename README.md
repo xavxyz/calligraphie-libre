@@ -6,15 +6,16 @@ Le site du manifeste de 山山 sur la calligraphie libre, en chinois et en fran�
 
 ## Commandes
 
-| Commande            | Ce qu'elle fait                                                          |
-| ------------------- | ------------------------------------------------------------------------ |
-| `pnpm install`      | installe les dépendances                                                 |
-| `pnpm dev`          | sert le site en local                                                    |
-| `pnpm check`        | compare le manifeste à son original, vérifie la police, puis les types   |
-| `pnpm build`        | lance `check`, bâtit le site dans `dist`, puis lance `test`              |
-| `pnpm test`         | vérifie que `dist/index.html` porte les 18 paragraphes au caractère près |
-| `pnpm check:pr <n>` | vérifie que la PR porte ses captures, sans place vide                    |
-| `pnpm fonts`        | tire de nouveau les polices de `src/fonts`                               |
+| Commande | Ce qu'elle fait |
+| --- | --- |
+| `pnpm install` | installe les dépendances |
+| `pnpm dev` | sert le site en local |
+| `pnpm check` | compare le manifeste à son original, vérifie la police, puis les types |
+| `pnpm build` | lance `check`, bâtit le site dans `dist`, puis lance `test` |
+| `pnpm test` | vérifie que `dist/index.html` porte les 18 paragraphes au caractère près |
+| `pnpm check:pr <n>` | vérifie que la PR porte ses captures si son changement se voit |
+| `pnpm verify <commande>` | conduit la page dans Chrome, ou compare son rendu à `main` |
+| `pnpm fonts` | tire de nouveau les polices de `src/fonts` |
 
 ## Le texte
 

@@ -3,6 +3,7 @@ dist
 .astro
 .netlify
 *.log
+.verify
 .DS_Store
 # Les captures se refont ; seules celles qu'on montre sont gardées.
 prototypes/captures/*

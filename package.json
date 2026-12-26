@@ -14,6 +14,7 @@
     "build": "pnpm check && astro build && pnpm test",
     "test": "node scripts/test-dist.ts",
     "check:pr": "node scripts/check-pr.ts",
+    "verify": "node scripts/verify.ts",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -29,6 +30,7 @@
     "@types/subset-font": "^2.3.0",
     "cheerio": "^1.2.0",
     "geist": "^1.10.0",
+    "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "subset-font": "^2.10.0",
