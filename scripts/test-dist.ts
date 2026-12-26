@@ -4,6 +4,7 @@ import { load } from "cheerio";
 import { SYSTEM_DRAWN } from "../src/characters.ts";
 import { FONT_FILES, openFont, undrawnCharacters } from "../src/fonts.ts";
 import { manifesto } from "../src/manifesto.ts";
+import { SITE_NAME } from "../src/site.ts";
 import { PHRASE, free, sameSource, writings } from "../src/writings.ts";
 
 const PAGE = "dist/index.html";
@@ -36,6 +37,12 @@ for (const language of ["zh", "fr"] as const) {
       problems.push(`${language}, paragraphe ${number} :\n  ${texts[number - 1]}\n  ${expected}`);
     }
   }
+}
+
+/* Le titre est dessiné : il doit garder son nom, et ses trois formes. */
+const name = page("h1 .name--chinese");
+if (name.attr("aria-label") !== SITE_NAME.zh || name.find("svg path").length !== 3) {
+  problems.push(`Le titre ne se lit plus ${SITE_NAME.zh}, ou n'a plus ses trois formes.`);
 }
 
 /* Côté classique, une seule forme par caractère ; côté libre, aucune écriture deux fois sur la page. */
